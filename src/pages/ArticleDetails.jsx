@@ -80,6 +80,8 @@ export function ArticleDetails() {
   // showToc lives in the index so the layout is fixed before the body (and its TOC) arrives
   const showToc = article.showToc;
   const toc = content.slug === article.slug ? content.toc : [];
+  const socialImage =
+    article.image || article.contentImages?.find((img) => !img.toLowerCase().endsWith('.svg')) || '';
 
   return (
     <div className="article-page">
@@ -88,7 +90,7 @@ export function ArticleDetails() {
         description={article.description}
         canonicalUrl={article.canonicalUrl}
         type="article"
-        image={article.image}
+        image={socialImage}
         article={{
           publishedTime: article.publishedAt,
           modifiedTime: article.updatedAt,

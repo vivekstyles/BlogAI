@@ -48,23 +48,28 @@ export function Articles() {
     '@context': 'https://schema.org',
     '@type': 'Blog',
     name: 'BlogAI Articles',
-    description: 'Original articles published by BlogAI.',
+    description: `Explore ${allArticles.length} original guides on AI, LLMs, Python, data science, math, physics, IoT, and personal finance—with worked examples and sources.`,
     url: `${SITE_URL}/articles`,
-    blogPost: allArticles.map((a) => ({
-      '@type': 'BlogPosting',
-      headline: a.title,
-      url: `${SITE_URL}/articles/${a.slug}`,
-      datePublished: a.publishedAt,
-      dateModified: a.updatedAt,
-      author: buildAuthorSchema(a.author, a.authorType),
-    })),
+    blogPost: allArticles.map((a) => {
+      const img = a.image || a.contentImages?.[0];
+      return {
+        '@type': 'BlogPosting',
+        headline: a.title,
+        description: a.description,
+        url: `${SITE_URL}/articles/${a.slug}`,
+        datePublished: a.publishedAt,
+        dateModified: a.updatedAt,
+        author: buildAuthorSchema(a.author, a.authorType),
+        ...(img ? { image: img.startsWith('http') ? img : `${SITE_URL}${img}` } : {}),
+      };
+    }),
   };
 
   return (
     <div className="articles-page">
       <SEOHead
-        title="Articles"
-        description="Original articles from BlogAI on reading, following, and learning from technical and scientific writing."
+        title="Technical Articles & Practical Guides"
+        description={`Explore ${allArticles.length} original guides on AI, LLMs, Python, data science, math, physics, IoT, and personal finance—with worked examples and sources.`}
         canonicalPath="/articles"
         jsonLd={[listSchema, buildBreadcrumbSchema([{ label: 'Articles' }], '/articles')]}
       />

@@ -17,8 +17,8 @@ export function Home() {
   const [searchParams] = useSearchParams();
 
   const categories = useMemo(() => blogService.getCategories(), []);
-  const featuredBlogs = useMemo(() => blogService.getFeaturedBlogs(3), []);
-  const latestArticles = useMemo(() => articleService.getLatestArticles(3), []);
+  const featuredBlogs = useMemo(() => blogService.getFeaturedBlogs(6), []);
+  const latestArticles = useMemo(() => articleService.getLatestArticles(6), []);
   const totalBlogs = blogService.getAllBlogs().length;
 
   // The searchable directory moved to /directory; keep old /?q=... links working

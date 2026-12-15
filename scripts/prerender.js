@@ -304,7 +304,7 @@ async function runPrerender() {
       <section class="home-articles-section">
         <div class="container">
           <h2 class="section-title">Latest Articles</h2>
-          <div class="article-grid">${articles.slice(0, 3).map(articleCardHtml).join('')}
+          <div class="article-grid">${articles.slice(0, 6).map(articleCardHtml).join('')}
           </div>
           <a href="/articles">All articles</a>
         </div>
@@ -388,23 +388,28 @@ async function runPrerender() {
   `;
   writeRouteFile('/articles', buildHtml({
     template,
-    title: 'Articles',
-    description: 'Original articles from BlogAI on reading, following, and learning from technical and scientific writing.',
+    title: 'Technical Articles & Practical Guides',
+    description: `Explore ${articles.length} original guides on AI, LLMs, Python, data science, math, physics, IoT, and personal finance—with worked examples and sources.`,
     canonicalUrl: `${SITE_URL}/articles`,
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'Blog',
       name: 'BlogAI Articles',
-      description: 'Original articles published by BlogAI.',
+      description: `Explore ${articles.length} original guides on AI, LLMs, Python, data science, math, physics, IoT, and personal finance—with worked examples and sources.`,
       url: `${SITE_URL}/articles`,
-      blogPost: articles.map(a => ({
-        '@type': 'BlogPosting',
-        headline: a.title,
-        url: `${SITE_URL}/articles/${a.slug}`,
-        datePublished: a.publishedAt,
-        dateModified: a.updatedAt,
-        author: buildAuthorSchema(a.author, a.authorType),
-      })),
+      blogPost: articles.map(a => {
+        const img = a.image || a.contentImages?.[0];
+        return {
+          '@type': 'BlogPosting',
+          headline: a.title,
+          description: a.description,
+          url: `${SITE_URL}/articles/${a.slug}`,
+          datePublished: a.publishedAt,
+          dateModified: a.updatedAt,
+          author: buildAuthorSchema(a.author, a.authorType),
+          ...(img ? { image: img.startsWith('http') ? img : `${SITE_URL}${img}` } : {}),
+        };
+      }),
     }, buildBreadcrumbSchema([{ label: 'Articles' }], '/articles')],
     bodyContent: articlesBody,
   }));
@@ -445,13 +450,16 @@ async function runPrerender() {
       </main>
     `;
 
+    const socialImage =
+      a.image || a.contentImages?.find(img => !img.toLowerCase().endsWith('.svg')) || '';
+
     writeRouteFile(`/articles/${a.slug}`, buildHtml({
       template,
       title: a.seoTitle || a.title,
       description: a.description,
       canonicalUrl: a.canonicalUrl,
       ogType: 'article',
-      image: a.image,
+      image: socialImage,
       extraMeta: [
         { property: 'article:published_time', content: a.publishedAt },
         { property: 'article:modified_time', content: a.updatedAt },
