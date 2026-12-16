@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ExternalLink,
@@ -46,9 +46,22 @@ export function BlogDetails() {
     return articleService.getArticlesByCategory(blog.categorySlug).slice(0, 3);
   }, [blog]);
 
-  const rssArticles = useMemo(() => {
-    if (!blog) return [];
-    return blogService.getArticlesForBlog(blog.slug);
+  const [rssArticles, setRssArticles] = useState(() =>
+    blog ? blogService.getArticlesForBlog(blog.slug) : []
+  );
+
+  useEffect(() => {
+    if (!blog) {
+      setRssArticles([]);
+      return undefined;
+    }
+    let cancelled = false;
+    blogService.loadArticlesForBlog(blog.slug).then((items) => {
+      if (!cancelled) setRssArticles(items);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [blog]);
 
   const { capture } = useAnalytics();

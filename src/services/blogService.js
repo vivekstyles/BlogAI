@@ -1,10 +1,23 @@
 import blogsData from '../data/blogs.json';
 import categoriesData from '../data/categories';
 import tagsData from '../data/tags.json';
-import blogArticlesData from '../data/blog_articles.json';
 import { slugify } from '../utils/slugify';
 import { validateBlogSubmission } from '../utils/validation';
 import { collectSubmitterContext } from '../utils/submitterContext';
+
+let blogArticlesCache = null;
+let blogArticlesPromise = null;
+
+async function getBlogArticlesMap() {
+  if (blogArticlesCache) return blogArticlesCache;
+  if (!blogArticlesPromise) {
+    blogArticlesPromise = import('../data/blog_articles.json').then((mod) => {
+      blogArticlesCache = mod.default || mod;
+      return blogArticlesCache;
+    });
+  }
+  return blogArticlesPromise;
+}
 
 export const SUBMISSION_ENDPOINT =
   import.meta.env.VITE_SUBMISSION_ENDPOINT || 'https://logs.promptnote.app/subscription';
@@ -74,9 +87,16 @@ export const blogService = {
   },
 
   getArticlesForBlog(blogSlug) {
-    if (!blogSlug) return [];
+    if (!blogSlug || !blogArticlesCache) return [];
     const targetSlug = blogSlug.toLowerCase();
-    const entry = blogArticlesData[targetSlug];
+    const entry = blogArticlesCache[targetSlug];
+    return entry && Array.isArray(entry.articles) ? entry.articles : [];
+  },
+
+  async loadArticlesForBlog(blogSlug) {
+    if (!blogSlug) return [];
+    const map = await getBlogArticlesMap();
+    const entry = map[blogSlug.toLowerCase()];
     return entry && Array.isArray(entry.articles) ? entry.articles : [];
   },
 

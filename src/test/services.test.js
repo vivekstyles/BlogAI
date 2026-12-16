@@ -45,8 +45,8 @@ describe('Service: blogService', () => {
     expect(reactBlogs.some((b) => b.slug === 'dan-abramov-overreacted')).toBe(true);
   });
 
-  it('retrieves syndicated RSS articles for a blog', () => {
-    const articles = blogService.getArticlesForBlog('ailoot-ai-guides-to-ai-models-and-api-integration');
+  it('retrieves syndicated RSS articles for a blog', async () => {
+    const articles = await blogService.loadArticlesForBlog('ailoot-ai-guides-to-ai-models-and-api-integration');
     expect(Array.isArray(articles)).toBe(true);
     if (articles.length > 0) {
       expect(articles[0].link).toContain('utm_source=blogai.space');
@@ -55,8 +55,8 @@ describe('Service: blogService', () => {
     }
   });
 
-  it('returns empty array when blog slug has no synced articles', () => {
-    expect(blogService.getArticlesForBlog('nonexistent-blog')).toEqual([]);
+  it('returns empty array when blog slug has no synced articles', async () => {
+    expect(await blogService.loadArticlesForBlog('nonexistent-blog')).toEqual([]);
   });
 });
 

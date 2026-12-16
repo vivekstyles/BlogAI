@@ -75,6 +75,10 @@ export function Category() {
   }
 
   // Structured Data Schema for Category CollectionPage
+  const categoryListItems = [
+    ...categoryArticles.map((a) => ({ name: a.title, url: `${SITE_URL}/articles/${a.slug}` })),
+    ...categoryBlogs.map((b) => ({ name: b.title, url: `${SITE_URL}/blog/${b.slug}` })),
+  ];
   const categorySchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
@@ -90,7 +94,17 @@ export function Category() {
       '@type': 'Thing',
       name: category.name,
     },
-    numberOfItems: category.count,
+    numberOfItems: categoryListItems.length,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: categoryListItems.length,
+      itemListElement: categoryListItems.map((item, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: item.name,
+        url: item.url,
+      })),
+    },
   };
 
   const breadcrumbItems = [{ label: category.name }];

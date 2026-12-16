@@ -276,6 +276,16 @@ async function runPrerender() {
 
   console.log('[Prerender] Starting static HTML generation for all routes...');
 
+  const featuredBlogs = [];
+  const seenFeaturedCategories = new Set();
+  for (const b of blogs) {
+    if (!seenFeaturedCategories.has(b.category) && b.description) {
+      featuredBlogs.push(b);
+      seenFeaturedCategories.add(b.category);
+    }
+    if (featuredBlogs.length >= 6) break;
+  }
+
   // 1. Home Page (/)
   const homeBody = `
     <header class="site-header">
@@ -323,6 +333,22 @@ async function runPrerender() {
           </div>
         </div>
       </section>
+      ${featuredBlogs.length > 0 ? `
+      <section class="featured-section">
+        <div class="container">
+          <h2 class="section-title">From the Blog Directory</h2>
+          <div class="featured-grid">
+            ${featuredBlogs.map(b => `
+              <article class="blog-card">
+                <h3><a href="/blog/${b.slug}">${escapeHtml(b.title)}</a></h3>
+                <p>${escapeHtml(b.description || '')}</p>
+                <a href="/category/${b.categorySlug}">${escapeHtml(b.category)}</a>
+              </article>
+            `).join('')}
+          </div>
+          <a href="/directory">Full directory</a>
+        </div>
+      </section>` : ''}
     </main>
   `;
 
@@ -445,6 +471,7 @@ async function runPrerender() {
         </article>
         <div class="container">
           ${relatedArticles.length ? `<section><h2>Related articles</h2><ul>${relatedArticles.map(r => `<li><a href="/articles/${r.slug}">${escapeHtml(r.title)}</a></li>`).join('')}</ul></section>` : ''}
+          ${a.categories[0] ? `<p>Explore more in <a href="/category/${a.categories[0].slug}">${escapeHtml(a.categories[0].name)}</a> or browse <a href="/articles">all articles</a>.</p>` : ''}
           ${relatedBlogs.length ? `<section><h2>From the blog directory</h2><ul>${relatedBlogs.map(b => `<li><a href="${escapeHtml(b.address)}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.title)}</a> (<a href="/blog/${b.slug}">details</a>)</li>`).join('')}</ul></section>` : ''}
         </div>
       </main>
@@ -509,6 +536,10 @@ async function runPrerender() {
       </main>
     `;
 
+    const catListItems = [
+      ...catArticles.map(a => ({ name: a.title, url: `${SITE_URL}/articles/${a.slug}` })),
+      ...catBlogs.map(b => ({ name: b.title, url: `${SITE_URL}/blog/${b.slug}` })),
+    ];
     const catHtml = buildHtml({
       template,
       title: buildCategoryTitle(cat, catArticles.length),
@@ -520,7 +551,17 @@ async function runPrerender() {
         name: `${cat.name} Blogs Directory`,
         description: cat.description,
         url: `${SITE_URL}/category/${cat.slug}`,
-        numberOfItems: cat.count,
+        numberOfItems: catListItems.length,
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: catListItems.length,
+          itemListElement: catListItems.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.name,
+            url: item.url,
+          })),
+        },
       }, buildBreadcrumbSchema([{ label: cat.name }], `/category/${cat.slug}`)],
       bodyContent: catBody,
     });

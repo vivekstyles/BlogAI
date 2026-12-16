@@ -169,6 +169,13 @@ export function ArticleDetails() {
       <div className="container article-after">
         <RelatedArticles articles={relatedArticles} />
 
+        {primaryCategory && (
+          <p className="article-related-note">
+            Explore more in <Link to={`/category/${primaryCategory.slug}`}>{primaryCategory.name}</Link> or browse{' '}
+            <Link to="/articles">all articles</Link>.
+          </p>
+        )}
+
         {relatedBlogs.length > 0 && (
           <section className="article-related-blogs" aria-labelledby="related-blogs-title">
             <div className="article-related-blogs-header">
