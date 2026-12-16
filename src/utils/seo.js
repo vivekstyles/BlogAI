@@ -90,7 +90,7 @@ export function buildBreadcrumbSchema(items, currentPath) {
 
 // Tag pages listing fewer items than this are thin near-duplicates of the listing
 // they point to: they stay crawlable (follow) but are noindexed and left out of the sitemap.
-export const TAG_INDEX_MIN_ITEMS = 2;
+export const TAG_INDEX_MIN_ITEMS = 5;
 
 export function isTagIndexable(itemCount) {
   return itemCount >= TAG_INDEX_MIN_ITEMS;
