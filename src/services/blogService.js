@@ -3,7 +3,7 @@ import categoriesData from '../data/categories';
 import tagsData from '../data/tags.json';
 import { slugify } from '../utils/slugify';
 import { validateBlogSubmission } from '../utils/validation';
-import { collectSubmitterContext } from '../utils/submitterContext';
+import { collectFullSubmitterContext } from '../utils/submitterContext';
 
 let blogArticlesCache = null;
 let blogArticlesPromise = null;
@@ -105,7 +105,7 @@ export const blogService = {
    * Re-uses the same submission endpoint as blog submissions; the payload
    * carries `type: 'newsletter_subscription'` so the backend can route it.
    */
-  async submitNewsletter(formData, { formStartedAt } = {}) {
+  async submitNewsletter(formData, { formStartedAt, analytics } = {}) {
     const email = (formData.email || '').trim();
     const name = (formData.name || '').trim();
 
@@ -122,7 +122,7 @@ export const blogService = {
       name: name || '',
       subscribedAt: new Date().toISOString(),
       source: 'blogai-web',
-      submitter: collectSubmitterContext({ formStartedAt }),
+      submitter: await collectFullSubmitterContext({ formStartedAt, analytics }),
     };
 
     const controller = new AbortController();
@@ -152,7 +152,7 @@ export const blogService = {
     };
   },
 
-  async submitCommunityBlog(formData, { formStartedAt } = {}) {
+  async submitCommunityBlog(formData, { formStartedAt, analytics } = {}) {
     const validation = validateBlogSubmission(formData, blogsData);
     if (!validation.isValid) {
       return { success: false, errors: validation.errors };
@@ -176,7 +176,7 @@ export const blogService = {
 
     const payload = {
       ...submissionRecord,
-      submitter: collectSubmitterContext({ formStartedAt }),
+      submitter: await collectFullSubmitterContext({ formStartedAt, analytics }),
     };
 
     // The endpoint sends no CORS headers, so this must stay a "simple" request:

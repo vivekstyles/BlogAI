@@ -14,7 +14,7 @@ import Articles from '../pages/Articles';
 import ArticleDetails from '../pages/ArticleDetails';
 import Directory from '../pages/Directory';
 import NotFound from '../pages/NotFound';
-import { blogService } from '../services/blogService';
+import { blogService, SUBMISSION_ENDPOINT } from '../services/blogService';
 
 describe('Routing & Page Integrations', () => {
   it('renders Home page with directory hero and categories', () => {
@@ -121,7 +121,8 @@ describe('Routing & Page Integrations', () => {
 
     // Success banner should appear
     expect(await screen.findByText(/submission received/i)).toBeInTheDocument();
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    const submissionCalls = fetchMock.mock.calls.filter(([url]) => url === SUBMISSION_ENDPOINT);
+    expect(submissionCalls).toHaveLength(1);
     expect(screen.getByText(/Quantum Computing Blog/i)).toBeInTheDocument();
   });
 

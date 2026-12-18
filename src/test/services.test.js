@@ -73,14 +73,39 @@ describe('Service: blogService.submitCommunityBlog', () => {
   };
 
   it('POSTs the submission as a CORS-simple request', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ type: 'opaque' });
+    const fetchMock = vi.fn().mockImplementation((url) => {
+      if (url === 'https://ipapi.co/json/') {
+        return Promise.resolve({
+          ok: true,
+          json: () =>
+            Promise.resolve({
+              ip: '203.0.113.42',
+              city: 'Bengaluru',
+              region: 'Karnataka',
+              region_code: 'KA',
+              country_name: 'India',
+              country_code: 'IN',
+              postal: '560001',
+              latitude: 12.9716,
+              longitude: 77.5946,
+              timezone: 'Asia/Kolkata',
+              utc_offset: '+0530',
+              org: 'Example ISP',
+              asn: 'AS12345',
+              currency: 'INR',
+            }),
+        });
+      }
+      return Promise.resolve({ type: 'opaque' });
+    });
     vi.stubGlobal('fetch', fetchMock);
 
     const result = await blogService.submitCommunityBlog(validForm);
 
     expect(result.success).toBe(true);
-    expect(fetchMock).toHaveBeenCalledTimes(1);
-    const [url, options] = fetchMock.mock.calls[0];
+    const submissionCalls = fetchMock.mock.calls.filter(([url]) => url === SUBMISSION_ENDPOINT);
+    expect(submissionCalls).toHaveLength(1);
+    const [url, options] = submissionCalls[0];
     expect(url).toBe(SUBMISSION_ENDPOINT);
     expect(options.method).toBe('POST');
     expect(options.mode).toBe('no-cors');
@@ -96,19 +121,33 @@ describe('Service: blogService.submitCommunityBlog', () => {
       status: 'pending_review',
       source: 'blogai-web',
     });
+    expect(body.submitter.ip).toBe('203.0.113.42');
+    expect(body.submitter.location).toMatchObject({
+      source: 'ipapi.co',
+      city: 'Bengaluru',
+      country: 'India',
+      countryCode: 'IN',
+    });
   });
 
-  it('includes submitter browser context with the submission', async () => {
+  it('includes submitter browser context and metadata with the submission', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ type: 'opaque' });
     vi.stubGlobal('fetch', fetchMock);
 
-    await blogService.submitCommunityBlog(validForm, { formStartedAt: Date.now() - 42000 });
+    await blogService.submitCommunityBlog(validForm, {
+      formStartedAt: Date.now() - 42000,
+      analytics: { distinctId: 'user-123', sessionId: 'sess-456' },
+    });
 
-    const { submitter } = JSON.parse(fetchMock.mock.calls[0][1].body);
+    const submissionCall = fetchMock.mock.calls.find(([url]) => url === SUBMISSION_ENDPOINT);
+    const { submitter } = JSON.parse(submissionCall[1].body);
     expect(submitter.userAgent).toBeTruthy();
     expect(submitter.timeZone).toBeTruthy();
     expect(submitter.page).toMatch(/^http/);
     expect(submitter.formDurationSeconds).toBeGreaterThanOrEqual(42);
+    expect(submitter.intl).toBeTruthy();
+    expect(submitter.capabilities).toBeTruthy();
+    expect(submitter.analytics).toEqual({ distinctId: 'user-123', sessionId: 'sess-456' });
   });
 
   it('does not send invalid submissions', async () => {

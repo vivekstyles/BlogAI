@@ -33,7 +33,7 @@ export function SubmitBlog() {
 
   // Set on the first edit so the submission records how long the form took to fill.
   const formStartedAt = useRef(null);
-  const { capture } = useAnalytics();
+  const { posthog, capture } = useAnalytics();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -60,8 +60,18 @@ export function SubmitBlog() {
       time_to_fill_ms: timeToFillMs,
     });
 
+    const analytics = posthog
+      ? {
+          distinctId:
+            typeof posthog.get_distinct_id === 'function' ? posthog.get_distinct_id() : null,
+          sessionId:
+            typeof posthog.get_session_id === 'function' ? posthog.get_session_id() : null,
+        }
+      : null;
+
     const result = await blogService.submitCommunityBlog(formData, {
       formStartedAt: formStartedAt.current,
+      analytics,
     });
 
     if (result.success) {
@@ -339,10 +349,10 @@ export function SubmitBlog() {
                 </div>
 
                 <p className="field-hint">
-                  To help us review submissions and block spam, extended browser details (browser,
-                  language, time zone, screen size, hardware concurrency, network type, referring
-                  page, and more) are sent with your submission. See our{' '}
-                  <Link to="/privacy">Privacy Policy</Link>.
+                  To help us review submissions and block spam, your IP address, approximate
+                  location, and extended browser/device metadata (browser, language, time zone,
+                  screen size, hardware, network type, referring page, and session timing) are sent
+                  with your submission. See our <Link to="/privacy">Privacy Policy</Link>.
                 </p>
 
                 <div className="form-actions">

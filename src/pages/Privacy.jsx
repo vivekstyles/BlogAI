@@ -83,14 +83,16 @@ export function Privacy() {
               regarding the submission and is never published or shared with third parties.
             </p>
             <p>
-              To help moderate submissions and block spam, the form also sends basic technical
-              details from your browser along with it: the page you submitted from and the referring
-              page (including any campaign tags in the link), your browser&rsquo;s user agent and
-              platform, preferred languages, time zone, screen and window size, color-scheme
-              preference, connection type, whether Do Not Track or Global Privacy Control is
-              enabled, and how long the form took to fill in. Like any web request, the submission
-              storage service also receives your IP address. These details are used only for
-              reviewing submissions and are never published or shared with third parties.
+              To help moderate submissions and block spam, the form also sends your IP address,
+              approximate location (derived from IP geolocation, and precise coordinates only if
+              browser geolocation permission is already granted), and extended technical metadata from
+              your browser: the page you submitted from and the referring page (including any
+              campaign tags in the link), your browser&rsquo;s user agent, client hints, and
+              platform, preferred languages and locale, time zone, screen and window size, graphics
+              and hardware capabilities, battery and storage estimates, color-scheme and
+              accessibility preferences, connection type, whether Do Not Track or Global Privacy
+              Control is enabled, and how long the form took to fill in. These details are used
+              only for reviewing submissions and are never published or shared with third parties.
             </p>
           </section>
 
