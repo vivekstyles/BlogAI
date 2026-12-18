@@ -326,7 +326,7 @@ export function SubmitBlog() {
                 {/* Submitter Email */}
                 <div className="form-group">
                   <label htmlFor="field-email" className="form-label">
-                    Submitter Email (Optional)
+                    Submitter Email <span className="req">*</span>
                   </label>
                   <input
                     type="email"
@@ -337,6 +337,7 @@ export function SubmitBlog() {
                     placeholder="your-email@example.com"
                     className={`form-input ${errors.email ? 'is-invalid' : ''}`}
                     aria-describedby={errors.email ? 'err-email' : undefined}
+                    required
                   />
                   {errors.email && (
                     <span id="err-email" className="field-error" role="alert">

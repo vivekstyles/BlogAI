@@ -110,12 +110,14 @@ describe('Routing & Page Integrations', () => {
     expect(await screen.findByText(/blog title is required/i)).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
     expect(screen.getByText(/website url is required/i)).toBeInTheDocument();
+    expect(screen.getByText(/email address is required/i)).toBeInTheDocument();
 
     // Fill valid data
     fireEvent.change(screen.getByLabelText(/blog title/i), { target: { value: 'Quantum Computing Blog' } });
     fireEvent.change(screen.getByLabelText(/website address/i), { target: { value: 'https://quantum-comp.example.org' } });
     fireEvent.change(screen.getByLabelText(/category/i), { target: { value: 'Physics' } });
     fireEvent.change(screen.getByLabelText(/tags/i), { target: { value: 'quantum; physics' } });
+    fireEvent.change(screen.getByLabelText(/submitter email/i), { target: { value: 'submitter@example.org' } });
 
     fireEvent.click(submitBtn);
 

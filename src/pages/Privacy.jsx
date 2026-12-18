@@ -78,7 +78,7 @@ export function Privacy() {
             <h2>Community Blog Submissions</h2>
             <p>
               When you suggest a publication via the community form, the details you enter (including
-              the optional submitter email) are sent to our submission storage service for editorial
+              your submitter email) are sent to our submission storage service for editorial
               review. Contact information is only used by maintainers for clarifying questions
               regarding the submission and is never published or shared with third parties.
             </p>

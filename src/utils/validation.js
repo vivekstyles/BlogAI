@@ -73,8 +73,10 @@ export function validateBlogSubmission(submission, existingBlogs = []) {
     errors.tags = 'Please enter at least one tag.';
   }
 
-  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = 'Please enter a valid email address or leave blank.';
+  if (!email) {
+    errors.email = 'Email address is required.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = 'Please enter a valid email address.';
   }
 
   return {

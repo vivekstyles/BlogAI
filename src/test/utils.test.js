@@ -72,6 +72,28 @@ describe('Utility: validation', () => {
     expect(result.isValid).toBe(true);
     expect(result.errors).toEqual({});
   });
+
+  it('requires a valid submitter email address', () => {
+    const missingEmail = validateBlogSubmission({
+      title: 'New Architecture Blog',
+      address: 'https://newarch.io/',
+      category: 'Engineering',
+      tags: 'architecture',
+      email: '',
+    }, []);
+    expect(missingEmail.isValid).toBe(false);
+    expect(missingEmail.errors.email).toMatch(/required/i);
+
+    const invalidEmail = validateBlogSubmission({
+      title: 'New Architecture Blog',
+      address: 'https://newarch.io/',
+      category: 'Engineering',
+      tags: 'architecture',
+      email: 'not-an-email',
+    }, []);
+    expect(invalidEmail.isValid).toBe(false);
+    expect(invalidEmail.errors.email).toMatch(/valid email/i);
+  });
 });
 
 describe('Utility: submitterContext', () => {
