@@ -23,7 +23,7 @@ describe('Component: SearchBar', () => {
 
   it('triggers clear callback on clear button click', () => {
     const handleClear = vi.fn();
-    render(<SearchBar value="Distributed" onClear={handleClear} />);
+    render(<SearchBar value="Distributed" onChange={vi.fn()} onClear={handleClear} />);
 
     const clearBtn = screen.getByRole('button', { name: /clear search/i });
     fireEvent.click(clearBtn);
