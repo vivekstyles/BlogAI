@@ -88,12 +88,12 @@ export function buildBreadcrumbSchema(items, currentPath) {
   };
 }
 
-// Tag pages listing fewer items than this are thin near-duplicates of the listing
-// they point to: they stay crawlable (follow) but are noindexed and left out of the sitemap.
+// Tag pages listing fewer original articles than this are thin near-duplicates of the
+// directory/category listings: they stay crawlable (follow) but are noindexed and left out of the sitemap.
 export const TAG_INDEX_MIN_ITEMS = 5;
 
-export function isTagIndexable(itemCount) {
-  return itemCount >= TAG_INDEX_MIN_ITEMS;
+export function isTagIndexable(articleCount) {
+  return articleCount >= TAG_INDEX_MIN_ITEMS;
 }
 
 function plural(count, word) {
@@ -118,7 +118,7 @@ export function buildTagMeta(tag, articleCount, blogCount) {
     description: articleCount
       ? `${summary} Original articles and independent blogs, organized by topic.`
       : `${summary} Every listing links to the original independent website.`,
-    robots: isTagIndexable(articleCount + blogCount) ? INDEXABLE_ROBOTS : NOINDEX_ROBOTS,
+    robots: isTagIndexable(articleCount) ? INDEXABLE_ROBOTS : NOINDEX_ROBOTS,
   };
 }
 
@@ -139,9 +139,10 @@ export function buildCategoryTitle(category, articleCount) {
 // Sections of the sitemap index, one sitemap-<section>.xml each
 export const SITEMAP_SECTIONS = ['pages', 'articles', 'categories', 'tags', 'blogs'];
 
-// A directory listing without a real description is a generated stub, not worth indexing
-export function isBlogIndexable(blog) {
-  return Boolean(blog.description && blog.description.trim());
+// Directory listing pages summarize external sites and syndicate RSS snippets; keeping them
+// noindex, follow prevents thin/syndicated-content index bloat while preserving link equity.
+export function isBlogIndexable() {
+  return false;
 }
 
 export function buildBlogMeta(blog) {

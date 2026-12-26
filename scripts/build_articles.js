@@ -273,9 +273,16 @@ export function compileArticle({ fileName, source, categories }) {
     if (tag.slug && !articleTags.some((t) => t.slug === tag.slug)) articleTags.push(tag);
   }
 
-  const image = data.image ? String(data.image).trim() : '';
-  const imageAlt = data.imageAlt ? String(data.imageAlt).trim() : '';
+  let image = data.image ? String(data.image).trim() : '';
+  let imageAlt = data.imageAlt ? String(data.imageAlt).trim() : '';
   if (image && !imageAlt) fail('imageAlt is required when image is set');
+  if (!image) {
+    const defaultOgRel = `/images/articles/${slug}/og.png`;
+    if (fs.existsSync(path.join(ROOT_DIR, 'public', 'images', 'articles', slug, 'og.png'))) {
+      image = defaultOgRel;
+      imageAlt = `${title} — ${articleCategories[0]?.name || 'BlogAI'} guide`;
+    }
+  }
 
   const canonicalUrl = data.canonical
     ? String(data.canonical).trim()

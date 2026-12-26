@@ -4,7 +4,7 @@ description: Set up a feed reader, import the BlogAI OPML file, and build a read
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-10-14
-updatedAt: 2026-10-14
+updatedAt: 2026-12-26
 status: published
 categories:
   - Engineering
@@ -80,3 +80,41 @@ Feeds only help if you have a habit for clearing them:
 ## Where to go next
 
 Browse the [Engineering category](/category/engineering) for systems and infrastructure writing, or explore the full [blog directory](/directory) by topic. Once the posts start arriving, [How to Read an Engineering Blog Post Critically](/articles/read-engineering-blog-posts-critically) shows how to separate the lessons that transfer to your own systems from the ones that only made sense at the author's scale.
+
+## Step 4: Filter noise with keyword rules and automation
+
+Once you subscribe to 30 or more technical blogs, even a slow-feed folder can accumulate dozens of posts during a busy conference week. Most modern RSS readers let you create simple filter rules:
+
+- **Mute recurring digests you never open** (for example, weekly link roundups from sites whose original essays you prefer).
+- **Highlight high-priority topics** such as postmortems, benchmarks, or release notes for tools your team runs in production.
+- **Route read-it-later items to a dedicated queue** so your feed reader stays an inbox for triage rather than a backlog of 200 unread tabs.
+
+### Example: Keeping RSS feeds separate from newsletters
+
+If you also subscribe to email newsletters, many readers (such as Feedbin, Inoreader, and Miniflux with bridge tools) give you a private email-to-RSS address. Routing technical newsletters into a dedicated "Newsletters" folder inside your feed reader keeps your work email clean and lets you read everything with the same keyboard shortcuts.
+
+## Choosing between RSS, Atom, and JSON Feed
+
+Publishers expose feeds in three main formats, and modern readers support all three:
+
+| Format | Content type | Typical URLs | Notes |
+| --- | --- | --- | --- |
+| RSS 2.0 | `application/rss+xml` | `/rss`, `/feed`, `/feed.xml` | Most common; widely supported by every reader |
+| Atom 1.0 | `application/atom+xml` | `/atom.xml`, `/feeds/posts/default` | Explicit `updated` timestamps and XML namespaces |
+| JSON Feed | `application/feed+json` | `/feed.json` | Easy to parse in JavaScript and Python scripts |
+
+You rarely need to care which format a blog uses, because your reader normalizes all three into the same timeline. If you are building your own static blog, Atom 1.0 or RSS 2.0 with full `<content:encoded>` HTML gives readers the smoothest experience.
+
+## Frequently Asked Questions
+
+### Is RSS still supported by modern websites and blogs?
+Yes. Almost every static site generator (Hugo, Astro, Jekyll, Eleventy), Substack, Ghost, WordPress, and engineering blog publishes an RSS or Atom feed automatically, even when the site does not display an obvious RSS icon in the header.
+
+### How do I find a blog's RSS feed if there is no link on the page?
+Check `/feed`, `/feed.xml`, `/rss.xml`, or `/atom.xml` at the root of the domain, or view the page source and search for `application/rss+xml` or `application/atom+xml`. Most feed readers also auto-discover the feed when you paste the blog's homepage URL.
+
+### What is an OPML file used for?
+OPML (Outline Processor Markup Language) is an XML file that stores a list of RSS/Atom feed URLs organized into folders. You can import an OPML file to subscribe to dozens of curated blogs in one click, or export your subscriptions to switch feed readers without losing anything.
+
+### How many blogs should I subscribe to at first?
+Start with 10 to 20 high-signal blogs across two or three folders, read them for two weeks, and prune any feed whose headlines you consistently skip. A curated list you actually finish beats a massive list that turns into unread-count guilt.

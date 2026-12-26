@@ -35,10 +35,10 @@ describe('SEO rules shared by the client and prerendered HTML', () => {
     expect(meta.summary).toBe('Explore 5 articles and 2 curated blogs tagged #mathematics on BlogAI.');
   });
 
-  it('noindexes directory listings without a real description', () => {
+  it('noindexes directory listings to avoid thin/syndicated index bloat while preserving crawlable links', () => {
     const base = { title: 'Example', category: 'Automobile', tags: ['cars'] };
     expect(buildBlogMeta({ ...base, description: '' }).robots).toBe('noindex, follow');
-    expect(buildBlogMeta({ ...base, description: 'Long-form road tests.' }).robots).toBe(INDEXABLE_ROBOTS);
+    expect(buildBlogMeta({ ...base, description: 'Long-form road tests.' }).robots).toBe('noindex, follow');
   });
 
   it('names categories with articles as articles and blogs', () => {
@@ -80,10 +80,14 @@ describe('SEO rules shared by the client and prerendered HTML', () => {
     ]);
   });
 
-  it('lists the figures shown in an article as its structured data images', () => {
+  it('lists the featured and body images in structured data', () => {
     const withFigures = articles.find((a) => a.contentImages.length > 0);
     const schema = buildArticleSchema(withFigures);
-    expect(schema.image[0]).toBe(`https://blogai.space${withFigures.contentImages[0]}`);
+    const expectedFirst = withFigures.image || withFigures.contentImages[0];
+    expect(schema.image[0]).toBe(`https://blogai.space${expectedFirst}`);
+    if (withFigures.contentImages.length > 0) {
+      expect(schema.image).toContain(`https://blogai.space${withFigures.contentImages[0]}`);
+    }
     const withoutFigures = articles.find((a) => !a.image && a.contentImages.length === 0);
     if (withoutFigures) expect(buildArticleSchema(withoutFigures).image).toBeUndefined();
   });

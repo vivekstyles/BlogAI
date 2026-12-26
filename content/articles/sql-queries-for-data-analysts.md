@@ -1040,3 +1040,18 @@ The [15 data analysis techniques](/articles/data-analysis-techniques) guide expl
 - SQLite. [Window functions](https://www.sqlite.org/windowfunctions.html), [SELECT: the ORDER BY clause](https://www.sqlite.org/lang_select.html#orderby) and [Datatypes in SQLite](https://www.sqlite.org/datatype3.html).
 - ElectricSQL. [PGlite](https://pglite.dev/), PostgreSQL in WebAssembly, used to produce the PostgreSQL outputs.
 - DuckDB. [Announcing DuckDB 2.0.0 LTS](https://duckdb.org/2026/10/21/announcing-duckdb-200.html), 21 October 2026.
+
+
+## Frequently Asked Questions
+
+### What SQL concepts are most important for data analyst interviews?
+Master `JOIN` types (`INNER`, `LEFT`), `GROUP BY` with `HAVING`, Common Table Expressions (`WITH`), window functions (`ROW_NUMBER()`, `RANK()`, `LAG()`, `SUM() OVER`), `CASE` statements, and date truncation/filtering. These cover the vast majority of real-world analytics and interview questions.
+
+### When should I use a CTE instead of a subquery?
+Use a Common Table Expression (`WITH ... AS`) whenever a query has multiple logical steps, needs to be read by teammates, or references an intermediate result more than once. CTEs make complex cohort, funnel, and retention queries far easier to debug than deeply nested subqueries.
+
+### What is the difference between `WHERE` and `HAVING` in SQL?
+`WHERE` filters individual rows before grouping occurs, while `HAVING` filters aggregated groups after `GROUP BY` has run. Filtering as early as possible with `WHERE` also improves query performance on large tables.
+
+### How do window functions differ from `GROUP BY`?
+`GROUP BY` collapses multiple rows into one summary row per group. Window functions (`OVER (PARTITION BY ... ORDER BY ...)`) compute rankings, running totals, or moving averages across related rows while keeping every individual row in the output.

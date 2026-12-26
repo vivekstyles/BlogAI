@@ -696,3 +696,18 @@ Papers, documentation and repositories used for this guide, grouped by topic. To
 - OpenAI. [API deprecations](https://developers.openai.com/api/docs/deprecations) and [Promptfoo acquisition announcement](https://openai.com/index/openai-to-acquire-promptfoo/).
 - Repositories: [Promptfoo](https://github.com/promptfoo/promptfoo), [Ragas](https://github.com/vibrantlabsai/ragas), [LangSmith SDK](https://github.com/langchain-ai/langsmith-sdk), [Hugging Face evaluate](https://github.com/huggingface/evaluate), [Inspect](https://github.com/UKGovernmentBEIS/inspect_ai), [inspect_evals](https://github.com/UKGovernmentBEIS/inspect_evals), [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness), [Phoenix license](https://github.com/Arize-ai/phoenix/blob/main/LICENSE), [HELM](https://github.com/stanford-crfm/helm), [HarmBench](https://github.com/centerforaisafety/HarmBench), [JailbreakBench](https://github.com/JailbreakBench/jailbreakbench), [strong_reject](https://github.com/dsbowen/strong_reject).
 - PyPI: [deepeval](https://pypi.org/project/deepeval/), [braintrust](https://pypi.org/project/braintrust/).
+
+
+## Frequently Asked Questions
+
+### What is the difference between perplexity and task-level LLM evaluation metrics?
+Perplexity measures how well a language model predicts the next token in a text corpus, which is useful during pretraining. Task-level metrics such as exact match, F1, pass@k, faithfulness, and LLM-as-a-judge rubrics measure whether the model actually solves a downstream user task accurately and safely.
+
+### How do you evaluate a RAG system reliably?
+Evaluate retrieval and generation separately. Measure retrieval with Recall@k, MRR, or NDCG@k to verify the right chunks are found, and measure generation with faithfulness (whether claims are grounded in retrieved context), answer relevance, and end-to-end correctness against a curated golden dataset.
+
+### When should you use LLM-as-a-judge instead of deterministic metrics?
+Use deterministic metrics (exact match, JSON schema validation, unit tests, regex) whenever outputs have a verifiable structure or ground truth. Use LLM-as-a-judge for open-ended reasoning, summarization, or tone rubrics—and always calibrate the judge against human-labeled examples using Cohen's kappa or Spearman correlation.
+
+### How big should an LLM evaluation dataset be?
+Start with 50 to 150 high-signal examples covering core workflows, edge cases, and adversarial inputs rather than thousands of noisy synthetic prompts. Expand the dataset whenever production monitoring uncovers a new failure mode.

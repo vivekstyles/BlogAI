@@ -305,3 +305,18 @@ All accessed 25 October 2026.
 - [Kakeibo](https://en.wikipedia.org/wiki/Kakeibo). Wikipedia.
 - Sethi, R. [Conscious Spending Plan](https://www.iwillteachyoutoberich.com/conscious-spending/). I Will Teach You To Be Rich.
 - Kellogg Insight. [To Beat Debt, Consider Starting Small](https://insight.kellogg.northwestern.edu/article/to_beat_debt_consider_starting_small), on Gal and McShane (2012), *Journal of Marketing Research*.
+
+
+## Frequently Asked Questions
+
+### Which budgeting method is best for beginners?
+The 50/30/20 rule is the easiest starting point because it groups all spending into three broad buckets—50% needs, 30% wants, and 20% savings or debt repayment—without requiring you to track every coffee purchase.
+
+### What is zero-based budgeting?
+Zero-based budgeting assigns every dollar of monthly income a specific job (expenses, savings, or debt) until income minus allocations equals zero. It works especially well if you want tight control over variable spending or are paying down debt aggressively.
+
+### How do I budget if my income is irregular or freelance?
+Base your monthly budget on your lowest-earning month from the past year (or a conservative baseline), fund a one-month buffer account during high-earning months, and treat any surplus above your baseline as fuel for taxes, emergency savings, and investments.
+
+### How much should go into an emergency fund before investing aggressively?
+Most financial planners recommend building an initial starter buffer (such as one month of essential expenses) while capturing any employer retirement match, then growing the emergency fund to three to six months of essential living expenses in a high-yield savings account.

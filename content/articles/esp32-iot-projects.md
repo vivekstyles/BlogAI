@@ -370,3 +370,18 @@ A 2,000 mAh battery would last about 2,000 ÷ 1.15 ≈ 1,740 hours, or **roughly
 14. World Meteorological Organization. *Guide to Instruments and Methods of Observation* (WMO-No. 8). [library.wmo.int](https://library.wmo.int/idurl/4/68695)
 15. freeCodeCamp. "How to Use a Resistive Soil Moisture Sensor." [freecodecamp.org](https://www.freecodecamp.org/news/how-to-use-a-resistive-soil-moisture-sensor/)
 16. ETSI. *EN 303 645: Cyber Security for Consumer Internet of Things: Baseline Requirements*. [etsi.org](https://www.etsi.org/deliver/etsi_en/303600_303699/303645/03.01.03_60/en_303645v030103p.pdf)
+
+
+## Frequently Asked Questions
+
+### What is the difference between ESP32 and Arduino Uno for IoT projects?
+The ESP32 includes built-in Wi-Fi and Bluetooth, a dual-core 32-bit processor, more RAM, and deep-sleep power modes, making it ideal for connected IoT devices. A classic Arduino Uno has no built-in wireless connectivity and runs at 5V logic, which suits basic offline sensor and motor experiments.
+
+### Should I program an ESP32 with Arduino IDE, MicroPython, or ESPHome?
+Use ESPHome if you want quick Home Assistant integration with YAML configuration, MicroPython if you prefer rapid prototyping in Python, and Arduino C++ or ESP-IDF when you need maximum performance, custom protocols, or ultra-low deep-sleep power consumption.
+
+### How long can an ESP32 run on a battery?
+With Wi-Fi continuously active, an ESP32 drains a typical 18650 battery in under a day. By using deep sleep (`esp_deep_sleep_start()`), waking every 15–30 minutes to read a sensor and publish via MQTT or ESP-NOW, and using a low-quiescent-current voltage regulator, battery life can stretch to several months.
+
+### How do I keep DIY ESP32 IoT devices secure on my home network?
+Place IoT devices on an isolated guest or IoT VLAN, avoid exposing device web servers directly to the public internet, use unique credentials for MQTT brokers, and keep firmware updated.

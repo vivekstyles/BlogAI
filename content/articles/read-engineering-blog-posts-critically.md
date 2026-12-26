@@ -4,7 +4,7 @@ description: A practical checklist for separating transferable lessons from cont
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-10-16
-updatedAt: 2026-10-16
+updatedAt: 2026-12-26
 status: published
 categories:
   - Engineering
@@ -66,3 +66,35 @@ Suppose a post describes sharding a database by customer ID to handle growth. Th
 ## Further reading
 
 The [Engineering category](/category/engineering) collects blogs that publish this kind of write-up regularly. If you want them in one place, follow them with a feed reader as described in [How to Follow Technical Blogs with RSS and OPML](/articles/follow-technical-blogs-with-rss).
+
+## Check for hidden prerequisites and organizational context
+
+Every architecture diagram hides the organizational chart behind it. A microservices migration at a 400-engineer company is often solving a deployment coordination bottleneck between 40 teams, not a CPU or network bottleneck. When a 6-person team copies that split without the same team structure, they inherit distributed tracing, network retries, and schema versioning overhead with none of the organizational benefit.
+
+Before adopting any pattern from a case study, ask three context questions:
+
+1. **What team size maintained this?** A custom control plane built by a dedicated platform team is a liability if your team has no full-time infrastructure engineers.
+2. **What was the existing tech debt?** Many "we replaced X with Y" posts omit that X was an unmaintained, five-year-old fork—so the improvement came from a clean rewrite, not from Y itself.
+3. **What is the exit cost?** Adopting a managed service or a specialized database is easy on day one; migrating off it two years later is where the real cost lives.
+
+## Build a lightweight architecture review checklist
+
+When you share an engineering post with your team as inspiration for a design doc, attach a four-line summary alongside the link:
+
+- **Problem solved:** One sentence describing the bottleneck.
+- **Measured scale:** QPS, data volume, p99 latency, and team size.
+- **Trade-offs accepted:** Operational complexity, cost, or consistency guarantees relaxed.
+- **What transfers to us:** The single idea worth prototyping this quarter.
+
+This habit turns passive blog reading into concrete engineering judgment and prevents "resume-driven development" from sneaking into production architecture.
+
+## Frequently Asked Questions
+
+### Why do big-tech engineering blog posts sometimes mislead smaller teams?
+Large-scale engineering posts are written under constraints—millions of requests per second, petabytes of state, and hundreds of engineers—that most teams do not have. Copying their solutions without matching their constraints adds operational complexity without solving a real bottleneck.
+
+### What metrics should I look for in a system architecture post?
+Look for concrete workload numbers: requests per second (average and peak), dataset size and growth rate, tail latency targets (p95 or p99), error budgets, and the size of the team operating the system. Without those numbers, performance claims cannot be compared to your own workload.
+
+### Are failure postmortems more useful than launch announcements?
+Yes. Launch posts rarely cover edge cases, rollback paths, or maintenance costs six months later. Postmortems and "lessons learned" follow-ups reveal the actual failure modes and operational trade-offs of a design.

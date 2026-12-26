@@ -3127,3 +3127,18 @@ Primary sources are linked in each entry. Key references for further study:
 8. PyTorch developers. *PyTorch documentation*. [docs.pytorch.org](https://docs.pytorch.org/docs/stable/index.html)
 9. Grinsztajn, L., Oyallon, E., & Varoquaux, G. (2022). "Why do tree-based models still outperform deep learning on typical tabular data?" *NeurIPS 2022 Datasets and Benchmarks*. [arxiv.org/abs/2207.08815](https://arxiv.org/abs/2207.08815)
 10. Wolpert, D. H. (1996). "The Lack of A Priori Distinctions Between Learning Algorithms." *Neural Computation*, 8(7). [doi.org/10.1162/neco.1996.8.7.1341](https://doi.org/10.1162/neco.1996.8.7.1341)
+
+
+## Frequently Asked Questions
+
+### Which machine learning algorithm should I try first on tabular data?
+Start with a simple linear or logistic regression baseline to verify your data pipeline and feature engineering, then test gradient-boosted decision trees (XGBoost, LightGBM, or CatBoost). On most structured tabular datasets, tree ensembles outperform deep neural networks with less tuning.
+
+### What is the difference between supervised, unsupervised, and reinforcement learning?
+Supervised learning trains on labeled input-output pairs (such as spam detection or house price prediction). Unsupervised learning discovers hidden structure in unlabeled data (such as customer clustering or dimensionality reduction). Reinforcement learning trains an agent to maximize cumulative reward through trial-and-error interaction with an environment.
+
+### How do you prevent overfitting in machine learning models?
+Use proper train/validation/test splits (or cross-validation), apply regularization (L1/L2, dropout, or tree depth limits), collect more diverse training data, and avoid data leakage from future or target-derived features.
+
+### When is deep learning better than classical machine learning?
+Deep learning excels on unstructured, high-dimensional data—images, audio, video, natural language, and protein sequences—where manual feature engineering cannot capture complex spatial or sequential patterns.

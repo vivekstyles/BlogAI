@@ -1,5 +1,242 @@
 [
   {
+    "slug": "ai-agents-architecture-and-tool-use",
+    "title": "AI Agents Architecture: Planning, Memory, and Tool Use Explained",
+    "seoTitle": "AI Agents Architecture: Planning, Memory & Tool Use",
+    "description": "Learn how modern AI agents combine LLM reasoning loops, tool calling, short- and long-term memory, and guardrails to execute multi-step workflows reliably.",
+    "author": "BlogAI Editors",
+    "authorType": "Organization",
+    "publishedAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "status": "published",
+    "categories": [
+      {
+        "name": "Artificial Intelligence",
+        "slug": "artificial-intelligence"
+      },
+      {
+        "name": "Programming and Technology",
+        "slug": "programming-and-technology"
+      }
+    ],
+    "tags": [
+      {
+        "name": "ai",
+        "slug": "ai"
+      },
+      {
+        "name": "ai agents",
+        "slug": "ai-agents"
+      },
+      {
+        "name": "large language models",
+        "slug": "large-language-models"
+      },
+      {
+        "name": "generative ai",
+        "slug": "generative-ai"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      }
+    ],
+    "image": "/images/articles/ai-agents-architecture-and-tool-use/og.png",
+    "imageAlt": "AI Agents Architecture: Planning, Memory, and Tool Use Explained — Artificial Intelligence guide",
+    "contentImages": [],
+    "canonicalUrl": "https://blogai.space/articles/ai-agents-architecture-and-tool-use",
+    "isCanonicalLocal": true,
+    "wordCount": 1006,
+    "readingTimeMinutes": 5,
+    "showToc": true,
+    "faqs": [
+      {
+        "question": "What is the difference between an AI agent and a standard LLM chatbot?",
+        "answer": "A standard chatbot generates a single response from its training data or provided prompt. An AI agent runs inside an iterative loop with access to tools—allowing it to search databases, call APIs, run code, inspect errors, and take multi-step actions to achieve a goal."
+      },
+      {
+        "question": "How do AI agents avoid infinite loops?",
+        "answer": "Production agent runtimes enforce hard limits on maximum loop iterations (maxsteps), total token/dollar budget, wall-clock timeout, and repeated identical tool calls. When a budget is reached, the runtime halts gracefully and returns partial progress."
+      },
+      {
+        "question": "When should I use a multi-agent system instead of a single agent?",
+        "answer": "Start with a single well-tooled agent. Move to a multi-agent setup only when a single context window becomes overloaded with conflicting instructions, when specialized sub-tasks benefit from different models (e.g., a fast model for triage and a reasoning model for synthesis), or when independent subtasks can run in parallel."
+      },
+      {
+        "question": "How do I evaluate whether an AI agent is ready for production?",
+        "answer": "Build a benchmark of 50–150 realistic tasks with expected outcomes and tool-call assertions, measure task completion rate, invalid tool-call rate, p95 latency, and cost per task, and run the suite on every prompt or model change."
+      }
+    ],
+    "relatedArticles": [
+      "advanced-prompt-engineering-techniques",
+      "rag-architecture-and-vector-databases-guide",
+      "llm-evaluation-metrics"
+    ],
+    "relatedBlogs": [
+      "simon-willisons-weblog",
+      "openai-news",
+      "philipp-schmid"
+    ]
+  },
+  {
+    "slug": "model-context-protocol-mcp-explained",
+    "title": "Model Context Protocol (MCP) Explained: Architecture and Examples",
+    "seoTitle": "Model Context Protocol (MCP) Explained With Examples",
+    "description": "Understand how the Model Context Protocol (MCP) standardizes how AI agents and LLM apps connect to tools, resources, and prompts across hosts and servers.",
+    "author": "BlogAI Editors",
+    "authorType": "Organization",
+    "publishedAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "status": "published",
+    "categories": [
+      {
+        "name": "Artificial Intelligence",
+        "slug": "artificial-intelligence"
+      },
+      {
+        "name": "Engineering",
+        "slug": "engineering"
+      }
+    ],
+    "tags": [
+      {
+        "name": "ai",
+        "slug": "ai"
+      },
+      {
+        "name": "ai agents",
+        "slug": "ai-agents"
+      },
+      {
+        "name": "large language models",
+        "slug": "large-language-models"
+      },
+      {
+        "name": "developer tools",
+        "slug": "developer-tools"
+      },
+      {
+        "name": "programming",
+        "slug": "programming"
+      }
+    ],
+    "image": "/images/articles/model-context-protocol-mcp-explained/og.png",
+    "imageAlt": "Model Context Protocol (MCP) Explained: Architecture and Examples — Artificial Intelligence guide",
+    "contentImages": [],
+    "canonicalUrl": "https://blogai.space/articles/model-context-protocol-mcp-explained",
+    "isCanonicalLocal": true,
+    "wordCount": 633,
+    "readingTimeMinutes": 3,
+    "showToc": true,
+    "faqs": [
+      {
+        "question": "How is MCP different from standard LLM function calling?",
+        "answer": "Function calling is the model-level API feature where an LLM outputs a JSON tool request. MCP is the standardized client-server protocol that lets any AI host discover tools, resources, and prompts from external servers and route those function calls without custom per-app glue code."
+      },
+      {
+        "question": "When should I build an MCP server instead of a REST API?",
+        "answer": "Build a REST or GraphQL API for traditional software-to-software backends. Build (or wrap) an MCP server when you want AI assistants, IDEs, and autonomous agents to discover and use your service's tools and context with zero per-client integration work."
+      },
+      {
+        "question": "Can MCP servers run remotely in the cloud?",
+        "answer": "Yes. While local developer tools often use stdio, remote MCP servers use Streamable HTTP with OAuth authentication so teams can share centralized connectors safely."
+      },
+      {
+        "question": "Does MCP replace RAG?",
+        "answer": "No. MCP is the transport and discovery protocol, while RAG is a retrieval pattern. In fact, an MCP server can expose a searchdocs tool backed by a hybrid vector + BM25 RAG pipeline."
+      }
+    ],
+    "relatedArticles": [
+      "ai-prompts-for-developers",
+      "ai-agents-architecture-and-tool-use",
+      "advanced-prompt-engineering-techniques"
+    ],
+    "relatedBlogs": [
+      "mitchell-hashimoto",
+      "stack-overflow-blog",
+      "ahead-of-ai"
+    ]
+  },
+  {
+    "slug": "rag-architecture-and-vector-databases-guide",
+    "title": "RAG Architecture Guide: Chunking, Embeddings, and Vector Search",
+    "seoTitle": "RAG Architecture Guide: Chunking & Vector Search",
+    "description": "Design accurate Retrieval-Augmented Generation pipelines with effective document chunking, hybrid BM25 + vector search, reranking, and grounding evaluation.",
+    "author": "BlogAI Editors",
+    "authorType": "Organization",
+    "publishedAt": "2026-12-26",
+    "updatedAt": "2026-12-26",
+    "status": "published",
+    "categories": [
+      {
+        "name": "Artificial Intelligence",
+        "slug": "artificial-intelligence"
+      },
+      {
+        "name": "Programming and Technology",
+        "slug": "programming-and-technology"
+      }
+    ],
+    "tags": [
+      {
+        "name": "ai",
+        "slug": "ai"
+      },
+      {
+        "name": "large language models",
+        "slug": "large-language-models"
+      },
+      {
+        "name": "generative ai",
+        "slug": "generative-ai"
+      },
+      {
+        "name": "machine learning",
+        "slug": "machine-learning"
+      },
+      {
+        "name": "python",
+        "slug": "python"
+      }
+    ],
+    "image": "/images/articles/rag-architecture-and-vector-databases-guide/og.png",
+    "imageAlt": "RAG Architecture Guide: Chunking, Embeddings, and Vector Search — Artificial Intelligence guide",
+    "contentImages": [],
+    "canonicalUrl": "https://blogai.space/articles/rag-architecture-and-vector-databases-guide",
+    "isCanonicalLocal": true,
+    "wordCount": 861,
+    "readingTimeMinutes": 4,
+    "showToc": true,
+    "faqs": [
+      {
+        "question": "What is the ideal chunk size for RAG?",
+        "answer": "Most production text pipelines perform best with 300 to 600 tokens per chunk and 10% to 15% overlap, or with parent-child chunking where small 200-token chunks are indexed for search precision and their 1,000-token parent sections are passed to the LLM for full context."
+      },
+      {
+        "question": "Why does pure vector search fail on product codes and error messages?",
+        "answer": "Dense embeddings compress text into continuous semantic vectors, which blur exact alphanumeric strings like HTTP 502, part numbers, or symbol names. Combining dense vectors with BM25 keyword search (hybrid search) solves this."
+      },
+      {
+        "question": "Do I always need a dedicated vector database for RAG?",
+        "answer": "Not always. For datasets under a few hundred thousand chunks, PostgreSQL with pgvector and built-in full-text search (tsvector) gives you hybrid search, ACID metadata filtering, and backups in a single database you already operate."
+      },
+      {
+        "question": "How do I reduce hallucinations in a RAG system?",
+        "answer": "Improve retrieval precision with hybrid search and a reranker first—most \"hallucinations\" happen because the right chunk was never retrieved. Then require inline source citations and instruct the model to abstain when evidence is missing."
+      }
+    ],
+    "relatedArticles": [
+      "ai-agents-architecture-and-tool-use",
+      "llm-evaluation-metrics",
+      "advanced-prompt-engineering-techniques"
+    ],
+    "relatedBlogs": [
+      "simon-willisons-weblog",
+      "ahead-of-ai",
+      "andrej-karpathy-blog"
+    ]
+  },
+  {
     "slug": "llm-evaluation-metrics",
     "title": "25 Essential LLM Evaluation Metrics and Techniques: A Complete Guide to Measuring AI Model Performance in 2026",
     "seoTitle": "25 LLM Evaluation Metrics and Techniques: 2026 Guide",
@@ -45,19 +282,36 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/llm-evaluation-metrics/og.png",
+    "imageAlt": "25 Essential LLM Evaluation Metrics and Techniques: A Complete Guide to Measuring AI Model Performance in 2026 — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/llm-evaluation-metrics",
     "isCanonicalLocal": true,
-    "wordCount": 7996,
-    "readingTimeMinutes": 36,
+    "wordCount": 8212,
+    "readingTimeMinutes": 37,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "What is the difference between perplexity and task-level LLM evaluation metrics?",
+        "answer": "Perplexity measures how well a language model predicts the next token in a text corpus, which is useful during pretraining. Task-level metrics such as exact match, F1, pass@k, faithfulness, and LLM-as-a-judge rubrics measure whether the model actually solves a downstream user task accurately and safely."
+      },
+      {
+        "question": "How do you evaluate a RAG system reliably?",
+        "answer": "Evaluate retrieval and generation separately. Measure retrieval with Recall@k, MRR, or NDCG@k to verify the right chunks are found, and measure generation with faithfulness (whether claims are grounded in retrieved context), answer relevance, and end-to-end correctness against a curated golden dataset."
+      },
+      {
+        "question": "When should you use LLM-as-a-judge instead of deterministic metrics?",
+        "answer": "Use deterministic metrics (exact match, JSON schema validation, unit tests, regex) whenever outputs have a verifiable structure or ground truth. Use LLM-as-a-judge for open-ended reasoning, summarization, or tone rubrics—and always calibrate the judge against human-labeled examples using Cohen's kappa or Spearman correlation."
+      },
+      {
+        "question": "How big should an LLM evaluation dataset be?",
+        "answer": "Start with 50 to 150 high-signal examples covering core workflows, edge cases, and adversarial inputs rather than thousands of noisy synthetic prompts. Expand the dataset whenever production monitoring uncovers a new failure mode."
+      }
+    ],
     "relatedArticles": [
-      "advanced-prompt-engineering-techniques",
-      "prompt-engineering-techniques",
-      "important-llms-explained"
+      "rag-architecture-and-vector-databases-guide",
+      "ai-agents-architecture-and-tool-use",
+      "advanced-prompt-engineering-techniques"
     ],
     "relatedBlogs": [
       "openai-news",
@@ -111,8 +365,8 @@
         "slug": "space-weather"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/artemis-ii-sls-ionosphere-hole/og.png",
+    "imageAlt": "Did NASA's SLS Rocket Punch a Hole in the Upper Atmosphere? What the Artemis II Study Found — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/artemis-ii-sls-ionosphere-hole",
     "isCanonicalLocal": true,
@@ -177,8 +431,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/advanced-prompt-engineering-techniques/og.png",
+    "imageAlt": "10 Advanced Prompt Engineering Techniques for Large Language Models — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/advanced-prompt-engineering-techniques",
     "isCanonicalLocal": true,
@@ -200,9 +454,9 @@
       }
     ],
     "relatedArticles": [
-      "ai-prompts-for-developers",
-      "prompt-engineering-techniques",
-      "llm-evaluation-metrics"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide",
+      "ai-prompts-for-developers"
     ],
     "relatedBlogs": [
       "simon-willisons-weblog",
@@ -256,8 +510,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-prompts-for-developers/og.png",
+    "imageAlt": "20 Powerful AI Prompts for Developers to Write Better Code — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/ai-prompts-for-developers",
     "isCanonicalLocal": true,
@@ -280,8 +534,8 @@
     ],
     "relatedArticles": [
       "advanced-prompt-engineering-techniques",
-      "chatgpt-prompt-tips-for-beginners",
-      "prompt-engineering-techniques"
+      "ai-agents-architecture-and-tool-use",
+      "chatgpt-prompt-tips-for-beginners"
     ],
     "relatedBlogs": [
       "mitchell-hashimoto",
@@ -335,8 +589,8 @@
         "slug": "electronics"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/arduino-iot-projects/og.png",
+    "imageAlt": "15 Arduino IoT Projects with Source Code for Students — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/arduino-iot-projects",
     "isCanonicalLocal": true,
@@ -401,8 +655,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/chatgpt-prompt-tips-for-beginners/og.png",
+    "imageAlt": "15 ChatGPT Prompt Engineering Tips for Beginners in 2026 — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/chatgpt-prompt-tips-for-beginners",
     "isCanonicalLocal": true,
@@ -484,15 +738,32 @@
         "slug": "electronics"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/esp32-iot-projects/og.png",
+    "imageAlt": "10 Real-World IoT Projects Using ESP32 and Sensors — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/esp32-iot-projects",
     "isCanonicalLocal": true,
-    "wordCount": 2869,
-    "readingTimeMinutes": 13,
+    "wordCount": 3095,
+    "readingTimeMinutes": 14,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "What is the difference between ESP32 and Arduino Uno for IoT projects?",
+        "answer": "The ESP32 includes built-in Wi-Fi and Bluetooth, a dual-core 32-bit processor, more RAM, and deep-sleep power modes, making it ideal for connected IoT devices. A classic Arduino Uno has no built-in wireless connectivity and runs at 5V logic, which suits basic offline sensor and motor experiments."
+      },
+      {
+        "question": "Should I program an ESP32 with Arduino IDE, MicroPython, or ESPHome?",
+        "answer": "Use ESPHome if you want quick Home Assistant integration with YAML configuration, MicroPython if you prefer rapid prototyping in Python, and Arduino C++ or ESP-IDF when you need maximum performance, custom protocols, or ultra-low deep-sleep power consumption."
+      },
+      {
+        "question": "How long can an ESP32 run on a battery?",
+        "answer": "With Wi-Fi continuously active, an ESP32 drains a typical 18650 battery in under a day. By using deep sleep (espdeepsleepstart()), waking every 15–30 minutes to read a sensor and publish via MQTT or ESP-NOW, and using a low-quiescent-current voltage regulator, battery life can stretch to several months."
+      },
+      {
+        "question": "How do I keep DIY ESP32 IoT devices secure on my home network?",
+        "answer": "Place IoT devices on an isolated guest or IoT VLAN, avoid exposing device web servers directly to the public internet, use unique credentials for MQTT brokers, and keep firmware updated."
+      }
+    ],
     "relatedArticles": [
       "arduino-iot-projects",
       "iot-projects-for-beginners",
@@ -554,8 +825,8 @@
         "slug": "edge-ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/iot-project-ideas-for-final-year-students/og.png",
+    "imageAlt": "30 Innovative IoT Project Ideas for Final-Year Engineering Students — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/iot-project-ideas-for-final-year-students",
     "isCanonicalLocal": true,
@@ -624,8 +895,8 @@
         "slug": "electronics"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/iot-projects-for-beginners/og.png",
+    "imageAlt": "25 Best IoT Projects for Beginners to Build in 2026 — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/iot-projects-for-beginners",
     "isCanonicalLocal": true,
@@ -690,8 +961,8 @@
         "slug": "marketing"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/prompt-engineering-examples/og.png",
+    "imageAlt": "30 Real-World Prompt Engineering Examples for Business and Productivity — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/prompt-engineering-examples",
     "isCanonicalLocal": true,
@@ -769,8 +1040,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/prompt-engineering-techniques/og.png",
+    "imageAlt": "25 Best Prompt Engineering Techniques to Get Better AI Responses — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/prompt-engineering-techniques",
     "isCanonicalLocal": true,
@@ -852,8 +1123,8 @@
         "slug": "home-assistant"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/raspberry-pi-smart-home-projects/og.png",
+    "imageAlt": "20 Raspberry Pi IoT Projects for Smart Home Automation — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/raspberry-pi-smart-home-projects",
     "isCanonicalLocal": true,
@@ -910,8 +1181,8 @@
         "slug": "decision-making"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/basic-economic-principles/og.png",
+    "imageAlt": "15 Basic Economic Principles Everyone Should Understand — Personal Finance guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/basic-economic-principles",
     "isCanonicalLocal": true,
@@ -981,8 +1252,8 @@
         "slug": "interest-rates"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/economic-concepts-for-beginners/og.png",
+    "imageAlt": "30 Economic Concepts Every Beginner Should Know in 2026 — Personal Finance guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/economic-concepts-for-beginners",
     "isCanonicalLocal": true,
@@ -1056,8 +1327,8 @@
         "slug": "interest-rates"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/economic-indicators-explained/og.png",
+    "imageAlt": "25 Economic Indicators That Help Explain the Global Economy — Personal Finance guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/economic-indicators-explained",
     "isCanonicalLocal": true,
@@ -1127,8 +1398,8 @@
         "slug": "interest-rates"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/how-inflation-affects-daily-life/og.png",
+    "imageAlt": "10 Ways Inflation Affects Your Daily Life and Purchasing Power — Personal Finance guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/how-inflation-affects-daily-life",
     "isCanonicalLocal": true,
@@ -1202,8 +1473,8 @@
         "slug": "inflation"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/supply-and-demand-examples/og.png",
+    "imageAlt": "20 Real-World Examples of Supply and Demand in Everyday Life — Personal Finance guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/supply-and-demand-examples",
     "isCanonicalLocal": true,
@@ -1273,8 +1544,8 @@
         "slug": "patch-management"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/php2shell-php-vulnerabilities/og.png",
+    "imageAlt": "PHP2Shell Explained: Critical PHP Security Vulnerabilities, CVEs, and How to Fix Them (2026) — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/php2shell-php-vulnerabilities",
     "isCanonicalLocal": true,
@@ -1304,9 +1575,9 @@
       }
     ],
     "relatedArticles": [
-      "llm-evaluation-metrics",
-      "advanced-prompt-engineering-techniques",
-      "ai-prompts-for-developers"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide",
+      "llm-evaluation-metrics"
     ],
     "relatedBlogs": [
       "bleepingcomputer",
@@ -1356,8 +1627,8 @@
         "slug": "content-creation"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-tools-to-make-money/og.png",
+    "imageAlt": "10 Best AI Tools to Make Money Online in 2026 — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-tools-to-make-money/tool-break-even.svg"
     ],
@@ -1433,15 +1704,15 @@
         "slug": "debt"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/budgeting-methods/og.png",
+    "imageAlt": "20 Best Budgeting Methods to Manage Your Monthly Income Effectively — Personal Finance guide",
     "contentImages": [
       "/images/articles/budgeting-methods/budget-chooser.svg"
     ],
     "canonicalUrl": "https://blogai.space/articles/budgeting-methods",
     "isCanonicalLocal": true,
-    "wordCount": 3069,
-    "readingTimeMinutes": 14,
+    "wordCount": 3263,
+    "readingTimeMinutes": 15,
     "showToc": true,
     "faqs": [
       {
@@ -1510,8 +1781,8 @@
         "slug": "data-analyst"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/data-analysis-projects-for-beginners/og.png",
+    "imageAlt": "25 Best Data Analysis Projects for Beginners to Build in 2026 — Programming and Technology guide",
     "contentImages": [
       "/images/articles/data-analysis-projects-for-beginners/analysis-workflow.svg",
       "/images/articles/data-analysis-projects-for-beginners/project-roadmap.svg"
@@ -1579,8 +1850,8 @@
         "slug": "ab-testing"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/data-analysis-techniques/og.png",
+    "imageAlt": "15 Essential Data Analysis Techniques Every Analyst Should Know — Programming and Technology guide",
     "contentImages": [
       "/images/articles/data-analysis-techniques/technique-chooser.svg"
     ],
@@ -1643,8 +1914,8 @@
         "slug": "python"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/data-analysis-tools/og.png",
+    "imageAlt": "20 Best Data Analysis Tools for Beginners and Professionals in 2026 — Programming and Technology guide",
     "contentImages": [
       "/images/articles/data-analysis-tools/tool-stack.svg"
     ],
@@ -1707,8 +1978,8 @@
         "slug": "accessibility"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/data-visualization-techniques/og.png",
+    "imageAlt": "10 Best Data Visualization Techniques to Turn Data into Insights — Programming and Technology guide",
     "contentImages": [
       "/images/articles/data-visualization-techniques/chart-chooser.svg",
       "/images/articles/data-visualization-techniques/declutter-before-after.svg",
@@ -1779,8 +2050,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/history-of-language-models/og.png",
+    "imageAlt": "25 Years of Language Models: From Statistical NLP to Modern LLMs — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/history-of-language-models/language-model-eras.svg"
     ],
@@ -1847,8 +2118,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/important-llms-explained/og.png",
+    "imageAlt": "20 Most Important LLMs Explained: From GPT-1 to Today's AI Models — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/important-llms-explained/parameter-counts.svg"
     ],
@@ -1861,7 +2132,7 @@
     "relatedArticles": [
       "llm-milestones",
       "open-source-llms",
-      "llm-evaluation-metrics"
+      "ai-agents-architecture-and-tool-use"
     ],
     "relatedBlogs": [
       "openai-news",
@@ -1919,8 +2190,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/llm-breakthroughs/og.png",
+    "imageAlt": "30 Key Breakthroughs That Shaped Modern Large Language Models — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/llm-breakthroughs/transformer-block.svg"
     ],
@@ -1932,8 +2203,8 @@
     "faqs": [],
     "relatedArticles": [
       "history-of-language-models",
-      "llm-evaluation-metrics",
-      "llm-milestones"
+      "rag-architecture-and-vector-databases-guide",
+      "llm-evaluation-metrics"
     ],
     "relatedBlogs": [
       "ahead-of-ai",
@@ -1987,8 +2258,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/llm-milestones/og.png",
+    "imageAlt": "15 Major Milestones in the Evolution of Large Language Models (LLMs) — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/llm-milestones/llm-training-stack.svg"
     ],
@@ -2047,8 +2318,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/make-money-from-home/og.png",
+    "imageAlt": "30 Ways to Make Money from Home Without Investing Much — Personal Finance guide",
     "contentImages": [
       "/images/articles/make-money-from-home/startup-cost-tiers.svg"
     ],
@@ -2124,8 +2395,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/make-money-online-for-beginners/og.png",
+    "imageAlt": "25 Best Ways to Make Money Online in 2026 for Beginners — Personal Finance guide",
     "contentImages": [
       "/images/articles/make-money-online-for-beginners/online-chooser.svg"
     ],
@@ -2205,8 +2476,8 @@
         "slug": "student-loans"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/money-management-skills-in-your-20s/og.png",
+    "imageAlt": "10 Essential Money Management Skills Everyone Should Learn in Their 20s — Personal Finance guide",
     "contentImages": [
       "/images/articles/money-management-skills-in-your-20s/start-early.svg"
     ],
@@ -2282,8 +2553,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/money-management-tips/og.png",
+    "imageAlt": "25 Best Money Management Tips to Save More and Build Wealth in 2026 — Personal Finance guide",
     "contentImages": [
       "/images/articles/money-management-tips/credit-card-payoff.svg"
     ],
@@ -2363,8 +2634,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/open-source-llms/og.png",
+    "imageAlt": "10 Best Open-Source LLMs to Know in 2026: From Early Models to Modern AI — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/open-source-llms/openness-spectrum.svg"
     ],
@@ -2376,8 +2647,8 @@
     "faqs": [],
     "relatedArticles": [
       "important-llms-explained",
-      "llm-evaluation-metrics",
-      "advanced-prompt-engineering-techniques"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide"
     ],
     "relatedBlogs": [
       "openai-news",
@@ -2427,8 +2698,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/passive-income-ideas/og.png",
+    "imageAlt": "20 Best Passive Income Ideas to Build Long-Term Wealth — Personal Finance guide",
     "contentImages": [
       "/images/articles/passive-income-ideas/capital-for-500.svg"
     ],
@@ -2508,8 +2779,8 @@
         "slug": "investing"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/personal-finance-rules/og.png",
+    "imageAlt": "15 Personal Finance Rules Everyone Should Follow for Financial Stability — Personal Finance guide",
     "contentImages": [
       "/images/articles/personal-finance-rules/fee-drag.svg"
     ],
@@ -2581,8 +2852,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/side-hustle-ideas/og.png",
+    "imageAlt": "15 Proven Side Hustle Ideas to Earn Extra Money After Work — Personal Finance guide",
     "contentImages": [
       "/images/articles/side-hustle-ideas/gig-true-hourly.svg"
     ],
@@ -2662,8 +2933,8 @@
         "slug": "personal-finance"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/smart-money-habits/og.png",
+    "imageAlt": "30 Smart Money Habits to Build Wealth and Achieve Financial Freedom — Personal Finance guide",
     "contentImages": [
       "/images/articles/smart-money-habits/habit-cadence.svg"
     ],
@@ -2739,17 +3010,34 @@
         "slug": "databases"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/sql-queries-for-data-analysts/og.png",
+    "imageAlt": "30 SQL Queries Every Data Analyst Should Know for Real-World Projects — Programming and Technology guide",
     "contentImages": [
       "/images/articles/sql-queries-for-data-analysts/shop-schema.svg"
     ],
     "canonicalUrl": "https://blogai.space/articles/sql-queries-for-data-analysts",
     "isCanonicalLocal": true,
-    "wordCount": 3411,
+    "wordCount": 3620,
     "readingTimeMinutes": 16,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "What SQL concepts are most important for data analyst interviews?",
+        "answer": "Master JOIN types (INNER, LEFT), GROUP BY with HAVING, Common Table Expressions (WITH), window functions (ROWNUMBER(), RANK(), LAG(), SUM() OVER), CASE statements, and date truncation/filtering. These cover the vast majority of real-world analytics and interview questions."
+      },
+      {
+        "question": "When should I use a CTE instead of a subquery?",
+        "answer": "Use a Common Table Expression (WITH ... AS) whenever a query has multiple logical steps, needs to be read by teammates, or references an intermediate result more than once. CTEs make complex cohort, funnel, and retention queries far easier to debug than deeply nested subqueries."
+      },
+      {
+        "question": "What is the difference between `WHERE` and `HAVING` in SQL?",
+        "answer": "WHERE filters individual rows before grouping occurs, while HAVING filters aggregated groups after GROUP BY has run. Filtering as early as possible with WHERE also improves query performance on large tables."
+      },
+      {
+        "question": "How do window functions differ from `GROUP BY`?",
+        "answer": "GROUP BY collapses multiple rows into one summary row per group. Window functions (OVER (PARTITION BY ... ORDER BY ...)) compute rankings, running totals, or moving averages across related rows while keeping every individual row in the output."
+      }
+    ],
     "relatedArticles": [
       "data-analysis-projects-for-beginners",
       "data-analysis-tools",
@@ -2803,8 +3091,8 @@
         "slug": "pdf"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-automation-scripts/og.png",
+    "imageAlt": "15 Python Automation Scripts to Save Time at Work — Programming and Technology guide",
     "contentImages": [
       "/images/articles/python-automation-scripts/safe-automation-loop.svg"
     ],
@@ -2816,8 +3104,8 @@
     "faqs": [],
     "relatedArticles": [
       "data-analysis-tools",
-      "advanced-prompt-engineering-techniques",
-      "chatgpt-prompt-tips-for-beginners"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide"
     ],
     "relatedBlogs": [
       "eli-bendersky",
@@ -2867,8 +3155,8 @@
         "slug": "concurrency"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-interview-questions/og.png",
+    "imageAlt": "30 Python Interview Questions and Answers for Beginners and Experienced Developers — Programming and Technology guide",
     "contentImages": [
       "/images/articles/python-interview-questions/concurrency-chooser.svg",
       "/images/articles/python-interview-questions/list-vs-set-lookup.svg"
@@ -2881,8 +3169,8 @@
     "faqs": [],
     "relatedArticles": [
       "python-projects-for-beginners",
-      "advanced-prompt-engineering-techniques",
-      "ai-prompts-for-developers"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide"
     ],
     "relatedBlogs": [
       "trey-hunner",
@@ -2936,8 +3224,8 @@
         "slug": "libraries"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-libraries-for-machine-learning/og.png",
+    "imageAlt": "20 Best Python Libraries for Data Science and Machine Learning — Programming and Technology guide",
     "contentImages": [
       "/images/articles/python-libraries-for-machine-learning/library-workflow.svg"
     ],
@@ -3000,17 +3288,34 @@
         "slug": "programming"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-projects-for-beginners/og.png",
+    "imageAlt": "25 Best Python Projects for Beginners to Build in 2026 — Programming and Technology guide",
     "contentImages": [
       "/images/articles/python-projects-for-beginners/project-roadmap.svg"
     ],
     "canonicalUrl": "https://blogai.space/articles/python-projects-for-beginners",
     "isCanonicalLocal": true,
-    "wordCount": 3245,
-    "readingTimeMinutes": 15,
+    "wordCount": 3460,
+    "readingTimeMinutes": 16,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "Which Python project should a complete beginner build first?",
+        "answer": "Start with a command-line project that uses only the Python standard library—such as a number-guessing game, a to-do list backed by JSON or SQLite, or a password generator with secrets. You will learn variables, loops, functions, and file I/O without fighting external package setup."
+      },
+      {
+        "question": "How long does it take to build a beginner Python project?",
+        "answer": "Most starter projects take two to six hours across a weekend. Breaking a project into small milestones—getting basic input/output working first, then adding error handling, then saving data to disk—keeps momentum high."
+      },
+      {
+        "question": "Do I need to learn Git and virtual environments before starting Python projects?",
+        "answer": "You do not need them on day one, but creating a virtual environment (python -m venv .venv) and initializing a Git repository as soon as you install third-party packages like requests, pandas, or pygame-ce prevents dependency conflicts and lets you showcase your work on GitHub."
+      },
+      {
+        "question": "What makes a Python project stand out in a developer portfolio?",
+        "answer": "Pick a real problem you care about, include a clear README.md with setup instructions and screenshots, handle invalid user input gracefully, and add a few pytest unit tests so reviewers can see how you verify your code."
+      }
+    ],
     "relatedArticles": [
       "data-analysis-projects-for-beginners",
       "python-data-science-projects",
@@ -3064,8 +3369,8 @@
         "slug": "data-collection"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-web-scraping-techniques/og.png",
+    "imageAlt": "10 Best Python Web Scraping Techniques to Extract Data from Websites — Programming and Technology guide",
     "contentImages": [
       "/images/articles/python-web-scraping-techniques/technique-decision.svg"
     ],
@@ -3076,9 +3381,9 @@
     "showToc": true,
     "faqs": [],
     "relatedArticles": [
-      "advanced-prompt-engineering-techniques",
-      "data-analysis-techniques",
-      "data-analysis-tools"
+      "ai-agents-architecture-and-tool-use",
+      "rag-architecture-and-vector-databases-guide",
+      "advanced-prompt-engineering-techniques"
     ],
     "relatedBlogs": [
       "eli-bendersky",
@@ -3136,8 +3441,8 @@
         "slug": "case-studies"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-applications-healthcare-finance-education/og.png",
+    "imageAlt": "30 Best AI Applications Revolutionizing Healthcare, Finance, and Education — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-applications-healthcare-finance-education/guardrails-practice-vs-exam.svg"
     ],
@@ -3208,8 +3513,8 @@
         "slug": "hiring"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-future-of-work-examples/og.png",
+    "imageAlt": "75 Best Examples of How AI Is Changing the Future of Work — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-future-of-work-examples/time-change-by-study.svg"
     ],
@@ -3289,8 +3594,8 @@
         "slug": "sales"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-in-business-operations-marketing-sales/og.png",
+    "imageAlt": "40 Best Ways AI Is Changing Business Operations, Marketing, and Sales — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-in-business-operations-marketing-sales/autonomy-levels.svg"
     ],
@@ -3361,8 +3666,8 @@
         "slug": "2026"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-transforming-industries-examples/og.png",
+    "imageAlt": "25 Best Examples of How AI Is Transforming Industries in 2026 — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-transforming-industries-examples/adoption-vs-impact.svg"
     ],
@@ -3433,8 +3738,8 @@
         "slug": "use-cases"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/ai-use-cases-manufacturing-retail-logistics/og.png",
+    "imageAlt": "50 Best Real-World AI Use Cases Across Manufacturing, Retail, and Logistics — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/ai-use-cases-manufacturing-retail-logistics/use-case-map.svg"
     ],
@@ -3501,8 +3806,8 @@
         "slug": "topology"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/advanced-mathematics-concepts-with-applications/og.png",
+    "imageAlt": "100 Best Advanced Mathematics Concepts Explained With Real-World Applications — Mathematics guide",
     "contentImages": [
       "/images/articles/advanced-mathematics-concepts-with-applications/fourier-series-square-wave.svg",
       "/images/articles/advanced-mathematics-concepts-with-applications/complex-multiplication-rotation.svg",
@@ -3569,8 +3874,8 @@
         "slug": "differential-equations"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/calculus-formulas-theorems-and-examples/og.png",
+    "imageAlt": "100 Best Calculus Formulas, Theorems, and Examples Every Student Should Know — Mathematics guide",
     "contentImages": [
       "/images/articles/calculus-formulas-theorems-and-examples/secants-approach-the-tangent.svg",
       "/images/articles/calculus-formulas-theorems-and-examples/mean-value-theorem.svg",
@@ -3640,8 +3945,8 @@
         "slug": "data-science"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/feature-engineering-techniques/og.png",
+    "imageAlt": "101 Best Feature Engineering Techniques to Improve Machine Learning Models — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/feature-engineering-techniques/scaling-with-outliers.svg",
       "/images/articles/feature-engineering-techniques/log-transform-skew.svg",
@@ -3705,8 +4010,8 @@
         "slug": "practice-problems"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/linear-algebra-problems-with-solutions/og.png",
+    "imageAlt": "101 Best Linear Algebra Problems and Solutions: From Eigenvalues to Vector Spaces — Mathematics guide",
     "contentImages": [
       "/images/articles/linear-algebra-problems-with-solutions/projection-onto-a-line.svg",
       "/images/articles/linear-algebra-problems-with-solutions/two-equation-systems.svg",
@@ -3785,8 +4090,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/machine-learning-algorithms-explained/og.png",
+    "imageAlt": "100 Best Machine Learning Algorithms Explained With Real-World Examples — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/machine-learning-algorithms-explained/algorithm-family-map.svg",
       "/images/articles/machine-learning-algorithms-explained/classifier-decision-boundaries.svg",
@@ -3797,10 +4102,27 @@
     ],
     "canonicalUrl": "https://blogai.space/articles/machine-learning-algorithms-explained",
     "isCanonicalLocal": true,
-    "wordCount": 15586,
-    "readingTimeMinutes": 71,
+    "wordCount": 15772,
+    "readingTimeMinutes": 72,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "Which machine learning algorithm should I try first on tabular data?",
+        "answer": "Start with a simple linear or logistic regression baseline to verify your data pipeline and feature engineering, then test gradient-boosted decision trees (XGBoost, LightGBM, or CatBoost). On most structured tabular datasets, tree ensembles outperform deep neural networks with less tuning."
+      },
+      {
+        "question": "What is the difference between supervised, unsupervised, and reinforcement learning?",
+        "answer": "Supervised learning trains on labeled input-output pairs (such as spam detection or house price prediction). Unsupervised learning discovers hidden structure in unlabeled data (such as customer clustering or dimensionality reduction). Reinforcement learning trains an agent to maximize cumulative reward through trial-and-error interaction with an environment."
+      },
+      {
+        "question": "How do you prevent overfitting in machine learning models?",
+        "answer": "Use proper train/validation/test splits (or cross-validation), apply regularization (L1/L2, dropout, or tree depth limits), collect more diverse training data, and avoid data leakage from future or target-derived features."
+      },
+      {
+        "question": "When is deep learning better than classical machine learning?",
+        "answer": "Deep learning excels on unstructured, high-dimensional data—images, audio, video, natural language, and protein sequences—where manual feature engineering cannot capture complex spatial or sequential patterns."
+      }
+    ],
     "relatedArticles": [
       "python-machine-learning-examples",
       "llm-breakthroughs",
@@ -3862,8 +4184,8 @@
         "slug": "data-science"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/machine-learning-applications/og.png",
+    "imageAlt": "100 Best Machine Learning Applications Across Industries: A Complete Guide — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/machine-learning-applications/applications-by-industry.svg",
       "/images/articles/machine-learning-applications/ml-in-production-loop.svg",
@@ -3933,8 +4255,8 @@
         "slug": "benchmarks"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/machine-learning-datasets/og.png",
+    "imageAlt": "100 Best Machine Learning Datasets for AI Projects, Research, and Practice — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/machine-learning-datasets/dataset-choice-flow.svg",
       "/images/articles/machine-learning-datasets/data-splits.svg",
@@ -4004,8 +4326,8 @@
         "slug": "mlops"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/machine-learning-projects/og.png",
+    "imageAlt": "101 Best Machine Learning Projects for Beginners to Advanced Learners — Artificial Intelligence guide",
     "contentImages": [
       "/images/articles/machine-learning-projects/project-roadmap.svg",
       "/images/articles/machine-learning-projects/ml-project-lifecycle.svg",
@@ -4075,8 +4397,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/mathematical-optimization-techniques/og.png",
+    "imageAlt": "100 Best Mathematical Optimization Techniques Used in AI, Engineering, and Research — Mathematics guide",
     "contentImages": [
       "/images/articles/mathematical-optimization-techniques/convex-vs-non-convex.svg",
       "/images/articles/mathematical-optimization-techniques/lagrange-multipliers.svg",
@@ -4139,8 +4461,8 @@
         "slug": "mathematics"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/probability-and-statistics-concepts-for-data-science/og.png",
+    "imageAlt": "101 Best Probability and Statistics Concepts for Data Science and Machine Learning — Mathematics guide",
     "contentImages": [
       "/images/articles/probability-and-statistics-concepts-for-data-science/bayes-theorem-spam-filter.svg",
       "/images/articles/probability-and-statistics-concepts-for-data-science/normal-distribution-68-95-99-7.svg",
@@ -4203,8 +4525,8 @@
         "slug": "nutrition-guide"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/foods-rich-in-vitamins-and-minerals/og.png",
+    "imageAlt": "100 Best Foods Rich in Vitamins and Minerals: A Complete Nutrition Guide — Food and Nutrition guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/foods-rich-in-vitamins-and-minerals",
     "isCanonicalLocal": true,
@@ -4261,8 +4583,8 @@
         "slug": "nutrition-guide"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/healthy-foods-to-eat-every-day/og.png",
+    "imageAlt": "100 Best Healthy Foods to Eat Every Day for Better Health — Food and Nutrition guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/healthy-foods-to-eat-every-day",
     "isCanonicalLocal": true,
@@ -4319,8 +4641,8 @@
         "slug": "balanced-diet"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/healthy-meal-ideas/og.png",
+    "imageAlt": "101 Best Healthy Meal Ideas for Breakfast, Lunch, and Dinner — Food and Nutrition guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/healthy-meal-ideas",
     "isCanonicalLocal": true,
@@ -4377,8 +4699,8 @@
         "slug": "sports-nutrition"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/high-protein-foods/og.png",
+    "imageAlt": "101 Best High-Protein Foods for Weight Management and Muscle Growth — Food and Nutrition guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/high-protein-foods",
     "isCanonicalLocal": true,
@@ -4435,8 +4757,8 @@
         "slug": "dietary-guidelines"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/nutrition-tips-for-a-balanced-diet/og.png",
+    "imageAlt": "100 Best Nutrition Tips for a Balanced Diet and Healthy Lifestyle — Food and Nutrition guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/nutrition-tips-for-a-balanced-diet",
     "isCanonicalLocal": true,
@@ -4501,8 +4823,8 @@
         "slug": "energy"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/applications-of-physics-in-everyday-life/og.png",
+    "imageAlt": "100 Best Applications of Physics in Everyday Life: A Complete Guide — Physics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/applications-of-physics-in-everyday-life",
     "isCanonicalLocal": true,
@@ -4559,8 +4881,8 @@
         "slug": "environment"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/applications-of-science-in-everyday-life/og.png",
+    "imageAlt": "100 Best Applications of Science in Everyday Life: A Complete Guide — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/applications-of-science-in-everyday-life",
     "isCanonicalLocal": true,
@@ -4625,8 +4947,8 @@
         "slug": "scientific-computing"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/numpy-examples-for-numerical-computing/og.png",
+    "imageAlt": "101 Best NumPy Examples to Master Numerical Computing in Python — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/numpy-examples-for-numerical-computing",
     "isCanonicalLocal": true,
@@ -4687,8 +5009,8 @@
         "slug": "data-cleaning"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/pandas-tips-and-tricks-for-data-analysis/og.png",
+    "imageAlt": "100 Best Pandas Tips and Tricks for Data Analysis — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/pandas-tips-and-tricks-for-data-analysis",
     "isCanonicalLocal": true,
@@ -4753,8 +5075,8 @@
         "slug": "modern-physics"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/physics-concepts-explained-with-examples/og.png",
+    "imageAlt": "100 Best Physics Concepts Explained With Real-World Examples — Physics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/physics-concepts-explained-with-examples",
     "isCanonicalLocal": true,
@@ -4815,8 +5137,8 @@
         "slug": "hands-on-learning"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/physics-experiments-at-home/og.png",
+    "imageAlt": "101 Best Physics Experiments You Can Do at Home — Physics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/physics-experiments-at-home",
     "isCanonicalLocal": true,
@@ -4881,8 +5203,8 @@
         "slug": "exam-revision"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/physics-formulas-every-student-should-know/og.png",
+    "imageAlt": "100 Best Physics Formulas Every Student Should Know — Physics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/physics-formulas-every-student-should-know",
     "isCanonicalLocal": true,
@@ -4947,8 +5269,8 @@
         "slug": "data-analysis"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/physics-projects-for-students/og.png",
+    "imageAlt": "101 Best Physics Projects for Students: From Beginner to Advanced — Physics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/physics-projects-for-students",
     "isCanonicalLocal": true,
@@ -5013,8 +5335,8 @@
         "slug": "pandas"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-data-science-projects/og.png",
+    "imageAlt": "101 Best Python Data Science Projects for Beginners to Advanced — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/python-data-science-projects",
     "isCanonicalLocal": true,
@@ -5079,8 +5401,8 @@
         "slug": "scikit-learn"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-libraries-for-data-science/og.png",
+    "imageAlt": "100 Best Python Libraries for Data Science: A Complete Guide — Programming and Technology guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/python-libraries-for-data-science",
     "isCanonicalLocal": true,
@@ -5145,8 +5467,8 @@
         "slug": "ai"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/python-machine-learning-examples/og.png",
+    "imageAlt": "100 Best Python Machine Learning Examples With Real-World Applications — Artificial Intelligence guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/python-machine-learning-examples",
     "isCanonicalLocal": true,
@@ -5203,8 +5525,8 @@
         "slug": "stem-activities"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/science-experiments-at-home/og.png",
+    "imageAlt": "101 Best Science Experiments You Can Do at Home — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/science-experiments-at-home",
     "isCanonicalLocal": true,
@@ -5261,8 +5583,8 @@
         "slug": "astronomy"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/science-facts-that-explain-how-the-world-works/og.png",
+    "imageAlt": "100 Best Science Facts That Explain How the World Works — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/science-facts-that-explain-how-the-world-works",
     "isCanonicalLocal": true,
@@ -5319,8 +5641,8 @@
         "slug": "environmental-science"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/science-projects-for-students/og.png",
+    "imageAlt": "101 Best Science Projects for Students: From Beginner to Advanced — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/science-projects-for-students",
     "isCanonicalLocal": true,
@@ -5377,8 +5699,8 @@
         "slug": "chemistry"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/scientific-discoveries-that-changed-the-world/og.png",
+    "imageAlt": "100 Best Scientific Discoveries That Changed the World — Science guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/scientific-discoveries-that-changed-the-world",
     "isCanonicalLocal": true,
@@ -5435,8 +5757,8 @@
         "slug": "functions"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/algebra-problems-with-solutions-for-beginners/og.png",
+    "imageAlt": "150 Best Algebra Problems With Solutions for Beginners — Mathematics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/algebra-problems-with-solutions-for-beginners",
     "isCanonicalLocal": true,
@@ -5501,8 +5823,8 @@
         "slug": "numpy"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/linear-algebra-concepts-for-machine-learning/og.png",
+    "imageAlt": "101 Best Linear Algebra Concepts for Machine Learning and AI — Mathematics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/linear-algebra-concepts-for-machine-learning",
     "isCanonicalLocal": true,
@@ -5563,8 +5885,8 @@
         "slug": "calculus"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/math-formulas-every-student-should-know/og.png",
+    "imageAlt": "100 Best Mathematics Formulas Every Student Should Know — Mathematics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/math-formulas-every-student-should-know",
     "isCanonicalLocal": true,
@@ -5621,8 +5943,8 @@
         "slug": "problem-solving"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/math-tricks-to-solve-problems-faster/og.png",
+    "imageAlt": "101 Best Math Tricks to Solve Problems Faster — Mathematics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/math-tricks-to-solve-problems-faster",
     "isCanonicalLocal": true,
@@ -5679,8 +6001,8 @@
         "slug": "big-data"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/probability-statistics-real-world-examples/og.png",
+    "imageAlt": "100 Best Probability and Statistics Examples for Real-World Applications — Mathematics guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/probability-statistics-real-world-examples",
     "isCanonicalLocal": true,
@@ -5707,7 +6029,7 @@
     "author": "BlogAI Editors",
     "authorType": "Organization",
     "publishedAt": "2026-10-16",
-    "updatedAt": "2026-10-16",
+    "updatedAt": "2026-12-26",
     "status": "published",
     "categories": [
       {
@@ -5737,15 +6059,28 @@
         "slug": "distributed-systems"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/read-engineering-blog-posts-critically/og.png",
+    "imageAlt": "How to Read an Engineering Blog Post Critically — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/read-engineering-blog-posts-critically",
     "isCanonicalLocal": true,
-    "wordCount": 474,
-    "readingTimeMinutes": 2,
+    "wordCount": 886,
+    "readingTimeMinutes": 4,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "Why do big-tech engineering blog posts sometimes mislead smaller teams?",
+        "answer": "Large-scale engineering posts are written under constraints—millions of requests per second, petabytes of state, and hundreds of engineers—that most teams do not have. Copying their solutions without matching their constraints adds operational complexity without solving a real bottleneck."
+      },
+      {
+        "question": "What metrics should I look for in a system architecture post?",
+        "answer": "Look for concrete workload numbers: requests per second (average and peak), dataset size and growth rate, tail latency targets (p95 or p99), error budgets, and the size of the team operating the system. Without those numbers, performance claims cannot be compared to your own workload."
+      },
+      {
+        "question": "Are failure postmortems more useful than launch announcements?",
+        "answer": "Yes. Launch posts rarely cover edge cases, rollback paths, or maintenance costs six months later. Postmortems and \"lessons learned\" follow-ups reveal the actual failure modes and operational trade-offs of a design."
+      }
+    ],
     "relatedArticles": [
       "arduino-iot-projects",
       "esp32-iot-projects",
@@ -5765,7 +6100,7 @@
     "author": "BlogAI Editors",
     "authorType": "Organization",
     "publishedAt": "2026-10-14",
-    "updatedAt": "2026-10-14",
+    "updatedAt": "2026-12-26",
     "status": "published",
     "categories": [
       {
@@ -5795,15 +6130,32 @@
         "slug": "productivity"
       }
     ],
-    "image": "",
-    "imageAlt": "",
+    "image": "/images/articles/follow-technical-blogs-with-rss/og.png",
+    "imageAlt": "How to Follow Technical Blogs with RSS and OPML — Engineering guide",
     "contentImages": [],
     "canonicalUrl": "https://blogai.space/articles/follow-technical-blogs-with-rss",
     "isCanonicalLocal": true,
-    "wordCount": 599,
-    "readingTimeMinutes": 3,
+    "wordCount": 1084,
+    "readingTimeMinutes": 5,
     "showToc": true,
-    "faqs": [],
+    "faqs": [
+      {
+        "question": "Is RSS still supported by modern websites and blogs?",
+        "answer": "Yes. Almost every static site generator (Hugo, Astro, Jekyll, Eleventy), Substack, Ghost, WordPress, and engineering blog publishes an RSS or Atom feed automatically, even when the site does not display an obvious RSS icon in the header."
+      },
+      {
+        "question": "How do I find a blog's RSS feed if there is no link on the page?",
+        "answer": "Check /feed, /feed.xml, /rss.xml, or /atom.xml at the root of the domain, or view the page source and search for application/rss+xml or application/atom+xml. Most feed readers also auto-discover the feed when you paste the blog's homepage URL."
+      },
+      {
+        "question": "What is an OPML file used for?",
+        "answer": "OPML (Outline Processor Markup Language) is an XML file that stores a list of RSS/Atom feed URLs organized into folders. You can import an OPML file to subscribe to dozens of curated blogs in one click, or export your subscriptions to switch feed readers without losing anything."
+      },
+      {
+        "question": "How many blogs should I subscribe to at first?",
+        "answer": "Start with 10 to 20 high-signal blogs across two or three folders, read them for two weeks, and prune any feed whose headlines you consistently skip. A curated list you actually finish beats a massive list that turns into unread-count guilt."
+      }
+    ],
     "relatedArticles": [
       "arduino-iot-projects",
       "esp32-iot-projects",

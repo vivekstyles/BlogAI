@@ -794,3 +794,18 @@ Install it in editable mode with `pip install -e . pytest`, then run `pytest` (3
 12. pygame community. *pygame-ce documentation*. [pyga.me](https://pyga.me/)
 13. Pallets. *Flask documentation*. [flask.palletsprojects.com](https://flask.palletsprojects.com/)
 14. Project Gutenberg. *Pride and Prejudice* by Jane Austen (eBook #1342). [gutenberg.org](https://www.gutenberg.org/ebooks/1342)
+
+
+## Frequently Asked Questions
+
+### Which Python project should a complete beginner build first?
+Start with a command-line project that uses only the Python standard library—such as a number-guessing game, a to-do list backed by JSON or SQLite, or a password generator with `secrets`. You will learn variables, loops, functions, and file I/O without fighting external package setup.
+
+### How long does it take to build a beginner Python project?
+Most starter projects take two to six hours across a weekend. Breaking a project into small milestones—getting basic input/output working first, then adding error handling, then saving data to disk—keeps momentum high.
+
+### Do I need to learn Git and virtual environments before starting Python projects?
+You do not need them on day one, but creating a virtual environment (`python -m venv .venv`) and initializing a Git repository as soon as you install third-party packages like `requests`, `pandas`, or `pygame-ce` prevents dependency conflicts and lets you showcase your work on GitHub.
+
+### What makes a Python project stand out in a developer portfolio?
+Pick a real problem you care about, include a clear `README.md` with setup instructions and screenshots, handle invalid user input gracefully, and add a few `pytest` unit tests so reviewers can see how you verify your code.
