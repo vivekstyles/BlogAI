@@ -5,7 +5,7 @@ description: 100 machine learning algorithms explained with the core idea, the m
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-10-19
-updatedAt: 2026-10-19
+updatedAt: 2026-12-29
 status: published
 categories:
   - Artificial Intelligence

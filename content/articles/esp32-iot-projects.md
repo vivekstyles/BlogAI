@@ -5,7 +5,7 @@ description: 10 real-world ESP32 projects with sensors, from air quality and fre
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-11-03
-updatedAt: 2026-11-03
+updatedAt: 2026-12-29
 status: published
 categories:
   - Engineering

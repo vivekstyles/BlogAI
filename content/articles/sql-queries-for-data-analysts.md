@@ -5,7 +5,7 @@ description: 30 SQL queries for data analysis, from filters and joins to window 
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-10-25
-updatedAt: 2026-10-25
+updatedAt: 2026-12-29
 status: published
 categories:
   - Programming and Technology

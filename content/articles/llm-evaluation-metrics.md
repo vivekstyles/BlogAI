@@ -6,7 +6,7 @@ description: How to measure an LLM in 2026, from perplexity, BLEU and pass@k to 
 author: BlogAI Editors
 authorType: Organization
 publishedAt: 2026-11-07
-updatedAt: 2026-11-07
+updatedAt: 2026-12-29
 status: published
 categories:
   - Artificial Intelligence
